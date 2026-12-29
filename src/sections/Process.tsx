@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export const Process: React.FC = () => {
   const steps = [
@@ -30,71 +31,86 @@ export const Process: React.FC = () => {
   ];
 
   return (
-    <section id="process" className="py-24 sm:py-32 bg-white border-t border-[#E8E8E8]">
+    <section id="process" className="py-24 sm:py-32 bg-[#0B0B0F] border-t border-[#22222A]">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        
         {/* Header */}
-        <div className="mb-20">
-          <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#777777] block mb-3">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-20"
+        >
+          <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C9A96E] block mb-3">
             OUR PROCESS
           </span>
-          <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#0A0A0A] tracking-tight leading-tight">
+          <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F5F2EB] tracking-tight leading-tight">
             From wish
             <br />
-            <span className="italic font-light">to reality.</span>
+            <span className="italic font-light text-[#DFC28B]">to reality.</span>
           </h2>
-        </div>
+        </motion.div>
 
         {/* Horizontal Process Steps + Far-Right Vertical Typography */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-12 items-start">
-          
           {/* Four Process Steps: 10 columns on xl */}
           <div className="xl:col-span-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
             {steps.map((step, idx) => (
-              <div key={step.number} className="relative flex flex-col justify-between pr-4">
+              <motion.div
+                key={step.number}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex flex-col justify-between pr-4 group"
+              >
                 <div>
                   {/* Step Number */}
-                  <span className="font-serif-editorial text-4xl sm:text-5xl text-[#0A0A0A] font-light block mb-4">
+                  <span className="font-serif-editorial text-4xl sm:text-5xl text-[#C9A96E] font-light block mb-4 group-hover:translate-x-0.5 transition-transform duration-300">
                     {step.number}
                   </span>
 
                   {/* Step Heading */}
-                  <h3 className="font-serif-editorial text-2xl sm:text-3xl text-[#0A0A0A] font-normal tracking-tight mb-3">
+                  <h3 className="font-serif-editorial text-2xl sm:text-3xl text-[#F5F2EB] font-normal tracking-tight mb-3">
                     {step.title}
                   </h3>
 
                   {/* Short description */}
-                  <p className="font-sans text-xs text-[#666666] leading-relaxed font-normal">
+                  <p className="font-sans text-xs text-[#A19E95] leading-relaxed font-normal">
                     {step.description}
                   </p>
                 </div>
 
                 {/* Connecting arrow (for steps 1, 2, 3 on desktop) */}
                 {idx < steps.length - 1 && (
-                  <div className="hidden lg:flex items-center absolute -right-4 top-6 text-neutral-300">
-                    <ArrowRight size={18} strokeWidth={1} />
+                  <div className="hidden lg:flex items-center absolute -right-4 top-6 text-[#C9A96E]/35">
+                    <ArrowRight size={18} strokeWidth={1.25} />
                   </div>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Far-Right Vertical Typography: 2 columns on xl */}
-          <div className="xl:col-span-2 hidden xl:flex flex-col justify-between border-l border-neutral-200 pl-8 h-full min-h-[220px]">
-            <span className="text-[10px] tracking-[0.25em] uppercase font-sans text-neutral-400 font-medium">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="xl:col-span-2 hidden xl:flex flex-col justify-between border-l border-[#22222A] pl-8 h-full min-h-[220px]"
+          >
+            <span className="text-[10px] tracking-[0.25em] uppercase font-sans text-[#6E6B64] font-medium">
               TRAJECTORY
             </span>
-            <div className="font-sans text-xs font-medium tracking-[0.25em] text-[#0A0A0A] uppercase space-y-3 leading-relaxed">
+            <div className="font-sans text-xs font-medium tracking-[0.25em] text-[#A19E95] uppercase space-y-3 leading-relaxed">
               <p>WISH.</p>
               <p>DESIGN.</p>
               <p>BUILD.</p>
-              <p className="font-bold">HAPPEN.</p>
+              <p className="font-bold text-[#C9A96E]">HAPPEN.</p>
             </div>
-            <div className="w-6 h-[1px] bg-black" />
-          </div>
-
+            <div className="w-6 h-[1px] bg-[#C9A96E]" />
+          </motion.div>
         </div>
-
       </div>
     </section>
   );

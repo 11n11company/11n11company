@@ -7,17 +7,19 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: #070709;
+    color: #F5F2EB;
   }
 
   body {
-    background-color: #FFFFFF;
-    color: #0A0A0A;
+    background-color: #070709;
+    color: #F5F2EB;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
   ::selection {
-    background-color: #0A0A0A;
-    color: #FFFFFF;
+    background-color: #C9A96E;
+    color: #070709;
   }
 }
 
@@ -27,11 +29,17 @@
   }
 
   .text-subtle {
-    color: #666666;
+    color: #A19E95;
   }
 
   .border-agency {
-    border-color: #E8E8E8;
+    border-color: #22222A;
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #F5F2EB 0%, #DFC28B 50%, #C9A96E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   /* Custom subtle scrollbar */
@@ -39,13 +47,13 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #FAFAFA;
+    background: #070709;
   }
   ::-webkit-scrollbar-thumb {
-    background: #D4D4D4;
+    background: #2A2A32;
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #999999;
+    background: #C9A96E;
   }
 }

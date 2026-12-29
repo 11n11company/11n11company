@@ -23,16 +23,16 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-sans text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium transition-all duration-300 select-none cursor-pointer';
+    'inline-flex items-center justify-center font-sans text-[11px] sm:text-xs uppercase tracking-[0.14em] font-semibold transition-all duration-300 select-none cursor-pointer';
 
   const variants = {
     primary:
-      'bg-[#0A0A0A] text-white px-6 sm:px-7 py-3.5 rounded-full hover:bg-neutral-800 active:scale-[0.98] shadow-sm',
+      'bg-[#C9A96E] text-[#070709] px-6 sm:px-7 py-3.5 rounded-full hover:bg-[#DFC28B] active:scale-[0.98] shadow-[0_0_24px_rgba(201,169,110,0.2)]',
     secondary:
-      'bg-white text-[#0A0A0A] border border-neutral-300 px-6 sm:px-7 py-3.5 rounded-full hover:border-black hover:bg-neutral-50 active:scale-[0.98]',
+      'bg-[#141419] text-[#F5F2EB] border border-[#2E2E38] px-6 sm:px-7 py-3.5 rounded-full hover:border-[#C9A96E]/60 hover:bg-[#1A1A21] active:scale-[0.98]',
     outline:
-      'bg-transparent text-[#0A0A0A] border border-neutral-300 px-5 sm:px-6 py-3 rounded-full hover:border-black hover:bg-white',
-    link: 'bg-transparent text-[#0A0A0A] p-0 hover:opacity-70 group underline-offset-4',
+      'bg-transparent text-[#F5F2EB] border border-[#2E2E38] px-5 sm:px-6 py-3 rounded-full hover:border-[#C9A96E] hover:text-[#C9A96E]',
+    link: 'bg-transparent text-[#F5F2EB] p-0 hover:text-[#C9A96E] group underline-offset-4',
   };
 
   const content = (

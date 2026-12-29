@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Mail, MapPin, Clock, CheckCircle2, Loader2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export const Contact: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -53,41 +54,45 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32 bg-white border-t border-[#E8E8E8]">
+    <section id="contact" className="py-24 sm:py-32 bg-[#0B0B0F] border-t border-[#22222A]">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        
         {/* Side-by-Side Two-Column Grid: Text & Form Box aligned together */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
           {/* LEFT COLUMN: Section Title, Narrative & Studio Channels */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex flex-col justify-between space-y-8"
+          >
             <div>
-              <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#777777] block mb-3">
+              <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C9A96E] block mb-3">
                 CONTACT US
               </span>
-              <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#0A0A0A] tracking-tight leading-tight mb-6">
+              <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F5F2EB] tracking-tight leading-tight mb-6">
                 Get in touch.
                 <br />
-                <span className="italic font-light">We'd love to hear from you.</span>
+                <span className="italic font-light text-[#DFC28B]">We'd love to hear from you.</span>
               </h2>
 
-              <p className="font-sans text-sm sm:text-base text-[#555555] leading-relaxed font-normal mb-8 max-w-md">
+              <p className="font-sans text-sm sm:text-base text-[#A19E95] leading-relaxed font-normal mb-8 max-w-md">
                 Have a question, partnership proposal, or media request? Reach out directly to our global team or send a message through the form.
               </p>
 
               {/* Direct Channels */}
               <div className="space-y-6 pt-2">
                 <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 rounded-full border border-neutral-200 flex items-center justify-center shrink-0 text-[#0A0A0A]">
-                    <Mail size={16} strokeWidth={1.25} />
+                  <div className="w-10 h-10 rounded-full border border-[#2A2A34] bg-[#141419] flex items-center justify-center shrink-0 text-[#C9A96E]">
+                    <Mail size={16} strokeWidth={1.35} />
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#888888] font-medium block mb-1">
+                    <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#6E6B64] font-medium block mb-1">
                       Direct Email
                     </span>
                     <a
                       href="mailto:11n11company@gmail.com"
-                      className="font-serif-editorial text-xl sm:text-2xl text-[#0A0A0A] hover:text-neutral-500 transition-colors"
+                      className="font-serif-editorial text-xl sm:text-2xl text-[#F5F2EB] hover:text-[#C9A96E] transition-colors"
                     >
                       11n11company@gmail.com
                     </a>
@@ -95,28 +100,28 @@ export const Contact: React.FC = () => {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 rounded-full border border-neutral-200 flex items-center justify-center shrink-0 text-[#0A0A0A]">
-                    <MapPin size={16} strokeWidth={1.25} />
+                  <div className="w-10 h-10 rounded-full border border-[#2A2A34] bg-[#141419] flex items-center justify-center shrink-0 text-[#C9A96E]">
+                    <MapPin size={16} strokeWidth={1.35} />
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#888888] font-medium block mb-1">
+                    <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#6E6B64] font-medium block mb-1">
                       Studio Presence
                     </span>
-                    <p className="font-sans text-xs sm:text-[13px] text-[#444444] leading-relaxed">
+                    <p className="font-sans text-xs sm:text-[13px] text-[#A19E95] leading-relaxed">
                       Kochi, Kerala, India
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 rounded-full border border-neutral-200 flex items-center justify-center shrink-0 text-[#0A0A0A]">
-                    <Clock size={16} strokeWidth={1.25} />
+                  <div className="w-10 h-10 rounded-full border border-[#2A2A34] bg-[#141419] flex items-center justify-center shrink-0 text-[#C9A96E]">
+                    <Clock size={16} strokeWidth={1.35} />
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#888888] font-medium block mb-1">
+                    <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#6E6B64] font-medium block mb-1">
                       Response Time
                     </span>
-                    <p className="font-sans text-xs sm:text-[13px] text-[#444444] leading-relaxed">
+                    <p className="font-sans text-xs sm:text-[13px] text-[#A19E95] leading-relaxed">
                       Monday — Friday • Inquiries replied within 24 hours
                     </p>
                   </div>
@@ -125,39 +130,45 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Subtle Brand Tagline */}
-            <div className="border-t border-neutral-100 pt-6">
-              <span className="font-serif-editorial text-lg text-[#666666] italic">
+            <div className="border-t border-[#22222A] pt-6">
+              <span className="font-serif-editorial text-lg text-[#A19E95] italic">
                 11 n 11 Company — Every conversation begins with an open mind.
               </span>
             </div>
-          </div>
+          </motion.div>
 
           {/* RIGHT COLUMN: Form Box Aligned to the Side */}
-          <div className="lg:col-span-7 bg-[#FAFAFA] border border-[#E8E8E8] p-8 sm:p-12 relative shadow-xs">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 bg-[#0E0E12] border border-[#22222A] p-8 sm:p-12 relative shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+          >
             {submitted ? (
               <div className="py-16 text-center flex flex-col items-center">
-                <CheckCircle2 size={44} className="text-[#0A0A0A] mb-4 stroke-1" />
-                <h3 className="font-serif-editorial text-3xl text-black font-normal mb-2">
+                <CheckCircle2 size={44} className="text-[#C9A96E] mb-4 stroke-1" />
+                <h3 className="font-serif-editorial text-3xl text-[#F5F2EB] font-normal mb-2">
                   Message Sent
                 </h3>
-                <p className="font-sans text-xs text-[#666666] max-w-sm">
+                <p className="font-sans text-xs text-[#A19E95] max-w-sm leading-relaxed">
                   Thank you for reaching out. We have received your message and our team will get back to you shortly.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#888888] font-medium block mb-1">
+                  <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#C9A96E] font-medium block mb-1">
                     Send a Message
                   </span>
-                  <h3 className="font-serif-editorial text-2xl text-[#0A0A0A] font-normal mb-6">
+                  <h3 className="font-serif-editorial text-2xl text-[#F5F2EB] font-normal mb-6">
                     How can we assist you?
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#555555] font-medium mb-2">
+                    <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#A19E95] font-medium mb-2">
                       Name
                     </label>
                     <input
@@ -166,12 +177,12 @@ export const Contact: React.FC = () => {
                       placeholder="Name"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="w-full bg-white border border-[#E0E0E0] p-3 text-xs focus:border-black outline-none focus:outline-none focus:ring-0 transition-colors"
+                      className="w-full bg-[#141419] border border-[#22222A] text-[#F5F2EB] placeholder:text-[#6E6B64] p-3 text-xs focus:border-[#C9A96E] outline-none focus:outline-none focus:ring-0 transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#555555] font-medium mb-2">
+                    <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#A19E95] font-medium mb-2">
                       Email
                     </label>
                     <input
@@ -180,13 +191,13 @@ export const Contact: React.FC = () => {
                       placeholder="Email"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      className="w-full bg-white border border-[#E0E0E0] p-3 text-xs focus:border-black outline-none focus:outline-none focus:ring-0 transition-colors"
+                      className="w-full bg-[#141419] border border-[#22222A] text-[#F5F2EB] placeholder:text-[#6E6B64] p-3 text-xs focus:border-[#C9A96E] outline-none focus:outline-none focus:ring-0 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#555555] font-medium mb-2">
+                  <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#A19E95] font-medium mb-2">
                     Message
                   </label>
                   <textarea
@@ -195,7 +206,7 @@ export const Contact: React.FC = () => {
                     placeholder="Write your message here..."
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    className="w-full bg-white border border-[#E0E0E0] p-3 text-xs focus:border-black outline-none focus:outline-none focus:ring-0 transition-colors resize-none"
+                    className="w-full bg-[#141419] border border-[#22222A] text-[#F5F2EB] placeholder:text-[#6E6B64] p-3 text-xs focus:border-[#C9A96E] outline-none focus:outline-none focus:ring-0 transition-colors resize-none"
                   />
                 </div>
 
@@ -203,7 +214,7 @@ export const Contact: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="group inline-flex items-center justify-center bg-[#0A0A0A] text-white px-8 py-3.5 rounded-full text-xs font-medium uppercase tracking-[0.14em] hover:bg-neutral-800 transition-all duration-300 shadow-xs cursor-pointer active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="group inline-flex items-center justify-center bg-[#C9A96E] text-[#070709] px-8 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#DFC28B] transition-all duration-300 shadow-[0_0_24px_rgba(201,169,110,0.2)] cursor-pointer active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <>
@@ -220,10 +231,8 @@ export const Contact: React.FC = () => {
                 </div>
               </form>
             )}
-          </div>
-
+          </motion.div>
         </div>
-
       </div>
     </section>
   );
