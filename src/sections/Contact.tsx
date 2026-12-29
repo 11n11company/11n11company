@@ -46,7 +46,6 @@ export const Contact: React.FC = () => {
       }, 5000);
     } catch (error) {
       console.error('Submission error:', error);
-      // Fallback display
       setSubmitted(true);
     } finally {
       setIsSubmitting(false);
@@ -56,94 +55,32 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" className="py-24 sm:py-32 bg-[#0B0B0F] border-t border-[#22222A]">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Side-by-Side Two-Column Grid: Text & Form Box aligned together */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* LEFT COLUMN: Section Title, Narrative & Studio Channels */}
+        {/* Top Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-14"
+        >
+          <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C9A96E] block mb-3">
+            CONTACT US
+          </span>
+          <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F5F2EB] tracking-tight leading-tight">
+            Get in touch.{' '}
+            <span className="italic font-light text-[#DFC28B]">We'd love to hear from you.</span>
+          </h2>
+        </motion.div>
+
+        {/* Reversed Asymmetric Grid: Form Left (7 cols), Studio Channel Cards Right (5 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* LEFT COLUMN: Form Box */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex flex-col justify-between space-y-8"
-          >
-            <div>
-              <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C9A96E] block mb-3">
-                CONTACT US
-              </span>
-              <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F5F2EB] tracking-tight leading-tight mb-6">
-                Get in touch.
-                <br />
-                <span className="italic font-light text-[#DFC28B]">We'd love to hear from you.</span>
-              </h2>
-
-              <p className="font-sans text-sm sm:text-base text-[#A19E95] leading-relaxed font-normal mb-8 max-w-md">
-                Have a question, partnership proposal, or media request? Reach out directly to our global team or send a message through the form.
-              </p>
-
-              {/* Direct Channels */}
-              <div className="space-y-6 pt-2">
-                <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 rounded-full border border-[#2A2A34] bg-[#141419] flex items-center justify-center shrink-0 text-[#C9A96E]">
-                    <Mail size={16} strokeWidth={1.35} />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#6E6B64] font-medium block mb-1">
-                      Direct Email
-                    </span>
-                    <a
-                      href="mailto:11n11company@gmail.com"
-                      className="font-serif-editorial text-xl sm:text-2xl text-[#F5F2EB] hover:text-[#C9A96E] transition-colors"
-                    >
-                      11n11company@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 rounded-full border border-[#2A2A34] bg-[#141419] flex items-center justify-center shrink-0 text-[#C9A96E]">
-                    <MapPin size={16} strokeWidth={1.35} />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#6E6B64] font-medium block mb-1">
-                      Studio Presence
-                    </span>
-                    <p className="font-sans text-xs sm:text-[13px] text-[#A19E95] leading-relaxed">
-                      Kochi, Kerala, India
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 rounded-full border border-[#2A2A34] bg-[#141419] flex items-center justify-center shrink-0 text-[#C9A96E]">
-                    <Clock size={16} strokeWidth={1.35} />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#6E6B64] font-medium block mb-1">
-                      Response Time
-                    </span>
-                    <p className="font-sans text-xs sm:text-[13px] text-[#A19E95] leading-relaxed">
-                      Monday — Friday • Inquiries replied within 24 hours
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Subtle Brand Tagline */}
-            <div className="border-t border-[#22222A] pt-6">
-              <span className="font-serif-editorial text-lg text-[#A19E95] italic">
-                11 n 11 Company — Every conversation begins with an open mind.
-              </span>
-            </div>
-          </motion.div>
-
-          {/* RIGHT COLUMN: Form Box Aligned to the Side */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 bg-[#0E0E12] border border-[#22222A] p-8 sm:p-12 relative shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+            className="lg:col-span-7 bg-[#0E0E12] border border-[#22222A] rounded-2xl p-8 sm:p-10 relative shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
           >
             {submitted ? (
               <div className="py-16 text-center flex flex-col items-center">
@@ -166,7 +103,7 @@ export const Contact: React.FC = () => {
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#A19E95] font-medium mb-2">
                       Name
@@ -177,7 +114,7 @@ export const Contact: React.FC = () => {
                       placeholder="Name"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="w-full bg-[#141419] border border-[#22222A] text-[#F5F2EB] placeholder:text-[#6E6B64] p-3 text-xs focus:border-[#C9A96E] outline-none focus:outline-none focus:ring-0 transition-colors"
+                      className="w-full bg-[#141419] border border-[#22222A] rounded-xl text-[#F5F2EB] placeholder:text-[#6E6B64] p-3.5 text-xs focus:border-[#C9A96E] outline-none focus:outline-none focus:ring-0 transition-colors"
                     />
                   </div>
 
@@ -191,7 +128,7 @@ export const Contact: React.FC = () => {
                       placeholder="Email"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      className="w-full bg-[#141419] border border-[#22222A] text-[#F5F2EB] placeholder:text-[#6E6B64] p-3 text-xs focus:border-[#C9A96E] outline-none focus:outline-none focus:ring-0 transition-colors"
+                      className="w-full bg-[#141419] border border-[#22222A] rounded-xl text-[#F5F2EB] placeholder:text-[#6E6B64] p-3.5 text-xs focus:border-[#C9A96E] outline-none focus:outline-none focus:ring-0 transition-colors"
                     />
                   </div>
                 </div>
@@ -201,16 +138,16 @@ export const Contact: React.FC = () => {
                     Message
                   </label>
                   <textarea
-                    rows={4}
+                    rows={5}
                     required
                     placeholder="Write your message here..."
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    className="w-full bg-[#141419] border border-[#22222A] text-[#F5F2EB] placeholder:text-[#6E6B64] p-3 text-xs focus:border-[#C9A96E] outline-none focus:outline-none focus:ring-0 transition-colors resize-none"
+                    className="w-full bg-[#141419] border border-[#22222A] rounded-xl text-[#F5F2EB] placeholder:text-[#6E6B64] p-3.5 text-xs focus:border-[#C9A96E] outline-none focus:outline-none focus:ring-0 transition-colors resize-none"
                   />
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -231,6 +168,69 @@ export const Contact: React.FC = () => {
                 </div>
               </form>
             )}
+          </motion.div>
+
+          {/* RIGHT COLUMN: Stacked Channel Cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex flex-col gap-4"
+          >
+            <div className="bg-[#0E0E12] border border-[#22222A] rounded-2xl p-6 flex items-start space-x-4 hover:border-[#C9A96E]/40 transition-colors">
+              <div className="w-10 h-10 rounded-xl border border-[#C9A96E]/30 bg-[#C9A96E]/10 flex items-center justify-center shrink-0 text-[#C9A96E]">
+                <Mail size={16} strokeWidth={1.35} />
+              </div>
+              <div>
+                <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#6E6B64] font-medium block mb-1">
+                  Direct Email
+                </span>
+                <a
+                  href="mailto:11n11company@gmail.com"
+                  className="font-serif-editorial text-xl sm:text-2xl text-[#F5F2EB] hover:text-[#C9A96E] transition-colors"
+                >
+                  11n11company@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-[#0E0E12] border border-[#22222A] rounded-2xl p-6 flex items-start space-x-4 hover:border-[#C9A96E]/40 transition-colors">
+              <div className="w-10 h-10 rounded-xl border border-[#C9A96E]/30 bg-[#C9A96E]/10 flex items-center justify-center shrink-0 text-[#C9A96E]">
+                <MapPin size={16} strokeWidth={1.35} />
+              </div>
+              <div>
+                <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#6E6B64] font-medium block mb-1">
+                  Studio Presence
+                </span>
+                <p className="font-sans text-xs sm:text-[13px] text-[#A19E95] leading-relaxed">
+                  Kochi, Kerala, India
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-[#0E0E12] border border-[#22222A] rounded-2xl p-6 flex items-start space-x-4 hover:border-[#C9A96E]/40 transition-colors">
+              <div className="w-10 h-10 rounded-xl border border-[#C9A96E]/30 bg-[#C9A96E]/10 flex items-center justify-center shrink-0 text-[#C9A96E]">
+                <Clock size={16} strokeWidth={1.35} />
+              </div>
+              <div>
+                <span className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#6E6B64] font-medium block mb-1">
+                  Response Time
+                </span>
+                <p className="font-sans text-xs sm:text-[13px] text-[#A19E95] leading-relaxed">
+                  Monday — Friday • Inquiries replied within 24 hours
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-[#141419] border border-[#22222A] rounded-2xl p-6">
+              <p className="font-sans text-xs text-[#A19E95] leading-relaxed mb-3">
+                Have a question, partnership proposal, or media request? Reach out directly to our global team.
+              </p>
+              <span className="font-serif-editorial text-base text-[#C9A96E] italic">
+                11 n 11 Company — Every conversation begins with an open mind.
+              </span>
+            </div>
           </motion.div>
         </div>
       </div>

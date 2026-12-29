@@ -46,6 +46,8 @@ export const Projects: React.FC = () => {
     },
   ];
 
+  const [featuredProject, ...secondaryProjects] = projectsData;
+
   return (
     <section id="projects" className="py-24 sm:py-32 bg-[#0B0B0F] border-t border-[#22222A]">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
@@ -82,9 +84,24 @@ export const Projects: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* 3 Project Cards in One Row on Desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-          {projectsData.map((project, idx) => (
+        {/* Featured Full-Width Case Study */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-8"
+        >
+          <ProjectCard
+            project={featuredProject}
+            featured
+            onOpenDetail={(p) => setSelectedProject(p)}
+          />
+        </motion.div>
+
+        {/* 2-Column Gallery Below */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {secondaryProjects.map((project, idx) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 24 }}
@@ -117,7 +134,7 @@ export const Projects: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-[#0E0E12] max-w-2xl w-full p-8 sm:p-10 border border-[#2A2A34] shadow-[0_30px_90px_rgba(0,0,0,0.85)] relative"
+              className="bg-[#0E0E12] max-w-2xl w-full p-8 sm:p-10 rounded-2xl border border-[#2A2A34] shadow-[0_30px_90px_rgba(0,0,0,0.85)] relative"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -127,7 +144,7 @@ export const Projects: React.FC = () => {
               >
                 <X size={20} />
               </button>
-              <div className="aspect-[3/2] w-full overflow-hidden bg-[#141419] mb-6 border border-[#22222A]">
+              <div className="aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#141419] mb-6 border border-[#22222A]">
                 <img
                   src={selectedProject.imageUrl}
                   alt={selectedProject.title}
