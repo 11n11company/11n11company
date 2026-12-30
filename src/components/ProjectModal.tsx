@@ -85,7 +85,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
 
             {submitted ? (
               <div className="py-12 text-center flex flex-col items-center">
-                <CheckCircle size={48} className="text-[#ED0E1F] mb-4 stroke-[1.5]" />
+                <CheckCircle size={48} className="text-[#0A0A0C] mb-4 stroke-[1.5]" />
                 <h3 className="font-display text-3xl text-[#0A0A0C] font-bold mb-2">
                   Wish Received.
                 </h3>
@@ -96,7 +96,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
             ) : (
               <div>
                 <div className="mb-8">
-                  <span className="text-[11px] uppercase font-sans tracking-[0.18em] text-[#ED0E1F] font-bold">
+                  <span className="text-[11px] uppercase font-sans tracking-[0.18em] text-[#0A0A0C] font-bold">
                     Make a Wish
                   </span>
                   <h2 className="font-display text-3xl sm:text-4xl text-[#0A0A0C] font-extrabold tracking-tight mt-1">
@@ -121,8 +121,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                             onClick={() => setService(item)}
                             className={`text-xs py-2.5 px-3.5 rounded-full border transition-all text-left truncate cursor-pointer font-semibold ${
                               service === item
-                                ? 'border-[#ED0E1F] bg-[#ED0E1F] text-white shadow-[0_8px_20px_-6px_rgba(237,14,31,0.45)]'
-                                : 'border-[#E6E8ED] bg-[#F7F8FA] text-[#525560] hover:border-[#ED0E1F] hover:text-[#0A0A0C]'
+                                ? 'border-[#0A0A0C] bg-[#0A0A0C] text-white shadow-[0_8px_20px_-6px_rgba(10,10,12,0.45)]'
+                                : 'border-[#E6E8ED] bg-[#F7F8FA] text-[#525560] hover:border-[#0A0A0C] hover:text-[#0A0A0C]'
                             }`}
                           >
                             {item}
@@ -143,7 +143,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                         placeholder="Name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#ED0E1F] focus:bg-white outline-none transition-colors"
+                        className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors"
                       />
                     </div>
                     <div>
@@ -156,7 +156,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                         placeholder="Email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#ED0E1F] focus:bg-white outline-none transition-colors"
+                        className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -171,14 +171,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                       placeholder="Describe your project, timeline, and goals..."
                       value={formData.wish}
                       onChange={(e) => setFormData({ ...formData, wish: e.target.value })}
-                      className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#ED0E1F] focus:bg-white outline-none transition-colors resize-none"
+                      className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full group inline-flex items-center justify-center bg-[#ED0E1F] text-white py-4 rounded-full text-sm font-semibold hover:bg-[#D10A19] transition-all duration-300 shadow-[0_14px_30px_-8px_rgba(237,14,31,0.5)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full group inline-flex items-center justify-center bg-[#0A0A0C] text-white py-4 rounded-full text-sm font-semibold hover:bg-[#27272A] transition-all duration-300 shadow-[0_14px_30px_-8px_rgba(10,10,12,0.5)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>

@@ -17,21 +17,21 @@ export const CTA: React.FC<CTAProps> = ({ onOpenContactModal }) => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="relative overflow-hidden rounded-3xl bg-[#0A0A0C] px-8 py-16 sm:px-16 sm:py-24 text-center shadow-[0_30px_70px_-20px_rgba(10,10,12,0.3)]"
         >
-          {/* Red ambient glow */}
+          {/* Subtle light ambient glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[620px] h-[300px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(237,14,31,0.35)_0%,transparent_70%)] blur-3xl"
+            className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[620px] h-[300px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.14)_0%,transparent_70%)] blur-3xl"
           />
 
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-[#ED0E1F] block mb-4">
+            <span className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-white/60 block mb-4">
               Let's Make It Happen
             </span>
 
             <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.06] mb-6">
               Have an idea?
               <br />
-              <span className="text-[#ED0E1F]">Let's build it.</span>
+              <span className="text-white/65">Let's build it.</span>
             </h2>
 
             <p className="font-sans text-base text-white/75 leading-relaxed mb-10 max-w-lg mx-auto">
@@ -40,7 +40,7 @@ export const CTA: React.FC<CTAProps> = ({ onOpenContactModal }) => {
 
             <button
               onClick={onOpenContactModal}
-              className="group inline-flex items-center justify-center bg-[#ED0E1F] text-white px-9 py-4 rounded-full text-sm font-semibold hover:bg-[#D10A19] transition-all duration-300 shadow-[0_14px_32px_-8px_rgba(237,14,31,0.55)] cursor-pointer active:scale-95"
+              className="group inline-flex items-center justify-center bg-white text-[#0A0A0C] px-9 py-4 rounded-full text-sm font-semibold hover:bg-zinc-200 transition-all duration-300 shadow-[0_14px_32px_-8px_rgba(255,255,255,0.2)] cursor-pointer active:scale-95"
             >
               <span>Start a Project</span>
               <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform duration-300" />

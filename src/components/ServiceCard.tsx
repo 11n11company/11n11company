@@ -23,11 +23,11 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   return (
     <div
       onClick={onSelect}
-      className={`group relative overflow-hidden bg-white border border-[#E6E8ED] rounded-2xl p-8 sm:p-9 flex flex-col justify-between transition-all duration-300 hover:border-[#ED0E1F] hover:-translate-y-1 shadow-[0_12px_32px_-16px_rgba(10,10,12,0.08)] hover:shadow-[0_22px_48px_-16px_rgba(237,14,31,0.16)] cursor-pointer ${className}`}
+      className={`group relative overflow-hidden bg-white border border-[#E6E8ED] rounded-2xl p-8 sm:p-9 flex flex-col justify-between transition-all duration-300 hover:border-[#0A0A0C] hover:-translate-y-1 shadow-[0_12px_32px_-16px_rgba(10,10,12,0.08)] hover:shadow-[0_22px_48px_-16px_rgba(10,10,12,0.16)] cursor-pointer ${className}`}
     >
       <div className="flex items-start justify-between mb-9 relative z-10">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#FFF1F2] border border-[#FECDD3] text-[#ED0E1F] group-hover:bg-[#ED0E1F] group-hover:text-white group-hover:border-[#ED0E1F] transition-all duration-300">
+          <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#0A0A0C] group-hover:bg-[#0A0A0C] group-hover:text-white group-hover:border-[#0A0A0C] transition-all duration-300">
             {icon}
           </div>
           {tag && (
@@ -37,14 +37,14 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
           )}
         </div>
         {number && (
-          <span className="font-display text-xl font-bold text-[#D4D7DF] group-hover:text-[#ED0E1F] transition-colors">
+          <span className="font-display text-xl font-bold text-[#D4D7DF] group-hover:text-[#0A0A0C] transition-colors">
             {number}
           </span>
         )}
       </div>
 
       <div className="relative z-10">
-        <h3 className="font-display text-2xl sm:text-[26px] text-[#0A0A0C] font-bold tracking-tight mb-3 group-hover:text-[#ED0E1F] transition-colors">
+        <h3 className="font-display text-2xl sm:text-[26px] text-[#0A0A0C] font-bold tracking-tight mb-3 group-hover:text-[#0A0A0C] transition-colors">
           {title}
         </h3>
 
@@ -54,10 +54,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
       </div>
 
       <div className="relative z-10 mt-8 pt-5 border-t border-[#F0F1F5] flex items-center justify-between text-xs font-sans font-bold text-[#0A0A0C] tracking-wider uppercase transition-colors">
-        <span className="group-hover:text-[#ED0E1F] transition-colors">Start With This</span>
+        <span className="group-hover:text-[#0A0A0C] transition-colors">Start With This</span>
         <ArrowRight
           size={15}
-          className="group-hover:translate-x-1.5 transition-transform duration-300 text-[#ED0E1F]"
+          className="group-hover:translate-x-1.5 transition-transform duration-300 text-[#0A0A0C]"
         />
       </div>
     </div>

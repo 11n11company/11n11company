@@ -21,37 +21,37 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContactModal }) => {
   const floatingBadges = [
     {
       label: 'Web',
-      icon: <Code2 size={17} strokeWidth={2} className="text-[#ED0E1F]" />,
+      icon: <Code2 size={17} strokeWidth={2} className="text-[#0A0A0C]" />,
       position: 'top-[4%] left-[4%] sm:left-[6%]',
       delay: 0.25,
     },
     {
       label: 'Mobile',
-      icon: <Smartphone size={17} strokeWidth={2} className="text-[#ED0E1F]" />,
+      icon: <Smartphone size={17} strokeWidth={2} className="text-[#0A0A0C]" />,
       position: 'top-[3%] right-[4%] sm:right-[6%]',
       delay: 0.32,
     },
     {
       label: 'SaaS',
-      icon: <Layers size={17} strokeWidth={2} className="text-[#ED0E1F]" />,
+      icon: <Layers size={17} strokeWidth={2} className="text-[#0A0A0C]" />,
       position: 'top-[44%] left-[0%] sm:left-[0%]',
       delay: 0.38,
     },
     {
       label: 'AI',
-      icon: <Cpu size={17} strokeWidth={2} className="text-[#ED0E1F]" />,
+      icon: <Cpu size={17} strokeWidth={2} className="text-[#0A0A0C]" />,
       position: 'top-[44%] right-[0%] sm:right-[0%]',
       delay: 0.44,
     },
     {
       label: 'Cloud',
-      icon: <Cloud size={17} strokeWidth={2} className="text-[#ED0E1F]" />,
+      icon: <Cloud size={17} strokeWidth={2} className="text-[#0A0A0C]" />,
       position: 'bottom-[6%] left-[4%] sm:left-[6%]',
       delay: 0.5,
     },
     {
       label: 'Products',
-      icon: <Rocket size={17} strokeWidth={2} className="text-[#ED0E1F]" />,
+      icon: <Rocket size={17} strokeWidth={2} className="text-[#0A0A0C]" />,
       position: 'bottom-[6%] right-[2%] sm:right-[4%]',
       delay: 0.56,
     },
@@ -59,22 +59,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContactModal }) => {
 
   const stats = [
     {
-      icon: <Code2 size={26} strokeWidth={1.8} className="text-[#ED0E1F]" />,
+      icon: <Code2 size={26} strokeWidth={1.8} className="text-[#0A0A0C]" />,
       value: '10+',
       label: 'Projects Delivered',
     },
     {
-      icon: <Users size={26} strokeWidth={1.8} className="text-[#ED0E1F]" />,
+      icon: <Users size={26} strokeWidth={1.8} className="text-[#0A0A0C]" />,
       value: '5+',
       label: 'Happy Clients',
     },
     {
-      icon: <Layers size={26} strokeWidth={1.8} className="text-[#ED0E1F]" />,
+      icon: <Layers size={26} strokeWidth={1.8} className="text-[#0A0A0C]" />,
       value: '6+',
       label: 'Product Domains',
     },
     {
-      icon: <Rocket size={26} strokeWidth={1.8} className="text-[#ED0E1F]" />,
+      icon: <Rocket size={26} strokeWidth={1.8} className="text-[#0A0A0C]" />,
       value: '100%',
       label: 'Client Focused',
     },
@@ -100,7 +100,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContactModal }) => {
             <h1 className="font-display text-[48px] sm:text-[62px] lg:text-[72px] xl:text-[76px] font-extrabold text-[#0A0A0C] leading-[1.04] tracking-[-0.03em] mb-6">
               Make a Wish.
               <br />
-              We <span className="text-[#ED0E1F]">Build It.</span>
+              We <span className="text-[#0A0A0C]">Build It.</span>
             </h1>
 
             {/* Subtitle */}
@@ -112,7 +112,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContactModal }) => {
             <div className="flex flex-wrap items-center gap-4">
               <button
                 onClick={onOpenContactModal}
-                className="group inline-flex items-center justify-center bg-[#ED0E1F] text-white px-7 sm:px-8 py-4 rounded-full text-sm font-semibold hover:bg-[#D10A19] transition-all duration-300 shadow-[0_14px_30px_-8px_rgba(237,14,31,0.5)] hover:shadow-[0_18px_36px_-8px_rgba(237,14,31,0.65)] cursor-pointer active:scale-95"
+                className="group inline-flex items-center justify-center bg-[#0A0A0C] text-white px-7 sm:px-8 py-4 rounded-full text-sm font-semibold hover:bg-[#27272A] transition-all duration-300 shadow-[0_14px_30px_-8px_rgba(10,10,12,0.5)] hover:shadow-[0_18px_36px_-8px_rgba(10,10,12,0.65)] cursor-pointer active:scale-95"
               >
                 <span>Start a Project</span>
                 <ArrowRight size={16} className="ml-2.5 group-hover:translate-x-1 transition-transform duration-300" />
@@ -158,7 +158,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContactModal }) => {
                   initial={{ opacity: 0, y: 12, scale: 0.92 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.55, delay: badge.delay, ease: [0.22, 1, 0.36, 1] }}
-                  className={`absolute ${badge.position} z-20 inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#ECEEF2] shadow-[0_14px_34px_-10px_rgba(10,10,12,0.14),0_2px_6px_rgba(10,10,12,0.04)] hover:-translate-y-0.5 hover:border-[#FECDD3] transition-all duration-300`}
+                  className={`absolute ${badge.position} z-20 inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#ECEEF2] shadow-[0_14px_34px_-10px_rgba(10,10,12,0.14),0_2px_6px_rgba(10,10,12,0.04)] hover:-translate-y-0.5 hover:border-[#E4E4E7] transition-all duration-300`}
                 >
                   {badge.icon}
                   <span className="font-sans text-xs sm:text-sm font-bold text-[#0A0A0C] whitespace-nowrap">

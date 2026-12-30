@@ -18,7 +18,7 @@
   }
 
   ::selection {
-    background-color: #ED0E1F;
+    background-color: #0A0A0C;
     color: #FFFFFF;
   }
 }
@@ -35,6 +35,6 @@
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #ED0E1F;
+    background: #0A0A0C;
   }
 }

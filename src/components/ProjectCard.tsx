@@ -27,7 +27,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     return (
       <div
         onClick={() => onOpenDetail?.(project)}
-        className="group grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#E6E8ED] hover:border-[#ED0E1F] rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 shadow-[0_14px_38px_-16px_rgba(10,10,12,0.09)] hover:shadow-[0_24px_54px_-16px_rgba(10,10,12,0.14)]"
+        className="group grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#E6E8ED] hover:border-[#0A0A0C] rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 shadow-[0_14px_38px_-16px_rgba(10,10,12,0.09)] hover:shadow-[0_24px_54px_-16px_rgba(10,10,12,0.14)]"
       >
         <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-[#F7F8FA]">
           <img
@@ -36,7 +36,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             loading="lazy"
           />
-          <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#E6E8ED] text-[10px] font-bold uppercase tracking-widest text-[#ED0E1F] shadow-sm">
+          <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#E6E8ED] text-[10px] font-bold uppercase tracking-widest text-[#0A0A0C] shadow-sm">
             Featured · {project.id} / {project.year}
           </div>
         </div>
@@ -47,14 +47,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[11px] font-sans font-semibold text-[#ED0E1F] border border-[#FECDD3] bg-[#FFF1F2] px-3 py-1 rounded-full"
+                  className="text-[11px] font-sans font-semibold text-[#0A0A0C] border border-[#E4E4E7] bg-[#F4F4F5] px-3 py-1 rounded-full"
                 >
                   {tag}
                 </span>
               ))}
             </div>
 
-            <h3 className="font-display text-3xl sm:text-4xl text-[#0A0A0C] font-extrabold leading-tight tracking-tight group-hover:text-[#ED0E1F] transition-colors mb-4">
+            <h3 className="font-display text-3xl sm:text-4xl text-[#0A0A0C] font-extrabold leading-tight tracking-tight group-hover:text-[#0A0A0C] transition-colors mb-4">
               {project.title}
             </h3>
 
@@ -74,13 +74,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="group/btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ED0E1F] text-white text-xs font-semibold hover:bg-[#D10A19] transition-all duration-300 shrink-0 shadow-[0_10px_24px_-8px_rgba(237,14,31,0.45)]"
+                className="group/btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A0A0C] text-white text-xs font-semibold hover:bg-[#27272A] transition-all duration-300 shrink-0 shadow-[0_10px_24px_-8px_rgba(10,10,12,0.45)]"
               >
                 <span>Visit Live</span>
                 <ArrowUpRight size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
               </a>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ED0E1F]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A0A0C]">
                 <span>Inspect</span>
                 <ArrowUpRight size={14} />
               </span>
@@ -94,7 +94,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <div
       onClick={() => onOpenDetail?.(project)}
-      className="group flex flex-col bg-white border border-[#E6E8ED] hover:border-[#ED0E1F] rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 shadow-[0_12px_32px_-16px_rgba(10,10,12,0.08)] hover:shadow-[0_22px_48px_-16px_rgba(10,10,12,0.14)]"
+      className="group flex flex-col bg-white border border-[#E6E8ED] hover:border-[#0A0A0C] rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 shadow-[0_12px_32px_-16px_rgba(10,10,12,0.08)] hover:shadow-[0_22px_48px_-16px_rgba(10,10,12,0.14)]"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F8FA] border-b border-[#F0F1F5]">
         <img
@@ -114,14 +114,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[11px] font-sans font-semibold text-[#ED0E1F]"
+                className="text-[11px] font-sans font-semibold text-[#0A0A0C]"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          <h3 className="font-display text-2xl text-[#0A0A0C] font-bold leading-snug tracking-tight group-hover:text-[#ED0E1F] transition-colors">
+          <h3 className="font-display text-2xl text-[#0A0A0C] font-bold leading-snug tracking-tight group-hover:text-[#0A0A0C] transition-colors">
             {project.title}
           </h3>
 
@@ -136,13 +136,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="group/btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#0A0A0C] bg-white text-xs font-sans font-semibold text-[#0A0A0C] hover:bg-[#ED0E1F] hover:border-[#ED0E1F] hover:text-white transition-all duration-300 shrink-0 select-none mt-1"
+            className="group/btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#0A0A0C] bg-white text-xs font-sans font-semibold text-[#0A0A0C] hover:bg-[#0A0A0C] hover:border-[#0A0A0C] hover:text-white transition-all duration-300 shrink-0 select-none mt-1"
           >
             <span>Visit</span>
             <ArrowUpRight size={13} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-300" />
           </a>
         ) : (
-          <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#0A0A0C] bg-white text-xs font-sans font-semibold text-[#0A0A0C] group-hover:bg-[#ED0E1F] group-hover:border-[#ED0E1F] group-hover:text-white transition-all duration-300 shrink-0 select-none mt-1">
+          <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#0A0A0C] bg-white text-xs font-sans font-semibold text-[#0A0A0C] group-hover:bg-[#0A0A0C] group-hover:border-[#0A0A0C] group-hover:text-white transition-all duration-300 shrink-0 select-none mt-1">
             <span>Visit</span>
             <ArrowUpRight size={13} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
           </div>

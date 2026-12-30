@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         brand: {
-          red: '#ED0E1F',
-          'red-dark': '#D10A19',
-          'red-soft': '#FFF1F2',
+          red: '#0A0A0C',
+          'red-dark': '#27272A',
+          'red-soft': '#F4F4F5',
           black: '#0A0A0C',
           ink: '#17171B',
           muted: '#525560',

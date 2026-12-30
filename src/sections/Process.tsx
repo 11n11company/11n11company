@@ -42,22 +42,22 @@ export const Process: React.FC = () => {
           className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-6"
         >
           <div>
-            <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#ED0E1F] block mb-3">
+            <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C] block mb-3">
               Our Process
             </span>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight leading-tight">
-              From wish <span className="text-[#ED0E1F]">to reality.</span>
+              From wish <span className="text-[#0A0A0C]">to reality.</span>
             </h2>
           </div>
 
           <div className="hidden md:flex items-center gap-3 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#525560] bg-white border border-[#E6E8ED] px-4 py-2 rounded-full shadow-sm">
             <span>Wish</span>
-            <ArrowRight size={12} className="text-[#ED0E1F]" />
+            <ArrowRight size={12} className="text-[#0A0A0C]" />
             <span>Design</span>
-            <ArrowRight size={12} className="text-[#ED0E1F]" />
+            <ArrowRight size={12} className="text-[#0A0A0C]" />
             <span>Build</span>
-            <ArrowRight size={12} className="text-[#ED0E1F]" />
-            <span className="text-[#ED0E1F]">Happen</span>
+            <ArrowRight size={12} className="text-[#0A0A0C]" />
+            <span className="text-[#0A0A0C]">Happen</span>
           </div>
         </motion.div>
 
@@ -65,7 +65,7 @@ export const Process: React.FC = () => {
         <div className="relative">
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-6 left-6 right-6 h-[2px] bg-gradient-to-r from-[#ED0E1F] via-[#E6E8ED] to-[#ED0E1F]"
+            className="hidden lg:block absolute top-6 left-6 right-6 h-[2px] bg-gradient-to-r from-[#0A0A0C] via-[#E6E8ED] to-[#0A0A0C]"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
@@ -78,12 +78,12 @@ export const Process: React.FC = () => {
                 transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="group flex flex-col"
               >
-                <div className="w-12 h-12 rounded-full bg-white border-2 border-[#ED0E1F] group-hover:bg-[#ED0E1F] group-hover:text-white text-[#ED0E1F] flex items-center justify-center font-display text-sm font-extrabold mb-7 transition-all duration-300 shadow-sm">
+                <div className="w-12 h-12 rounded-full bg-white border-2 border-[#0A0A0C] group-hover:bg-[#0A0A0C] group-hover:text-white text-[#0A0A0C] flex items-center justify-center font-display text-sm font-extrabold mb-7 transition-all duration-300 shadow-sm">
                   {step.number}
                 </div>
 
-                <div className="bg-white border border-[#E6E8ED] group-hover:border-[#ED0E1F] rounded-2xl p-7 flex-1 transition-all duration-300 shadow-[0_10px_28px_-14px_rgba(10,10,12,0.07)]">
-                  <h3 className="font-display text-2xl text-[#0A0A0C] font-bold tracking-tight mb-2.5 group-hover:text-[#ED0E1F] transition-colors">
+                <div className="bg-white border border-[#E6E8ED] group-hover:border-[#0A0A0C] rounded-2xl p-7 flex-1 transition-all duration-300 shadow-[0_10px_28px_-14px_rgba(10,10,12,0.07)]">
+                  <h3 className="font-display text-2xl text-[#0A0A0C] font-bold tracking-tight mb-2.5 group-hover:text-[#0A0A0C] transition-colors">
                     {step.title}
                   </h3>
                   <p className="font-sans text-sm text-[#525560] leading-relaxed">

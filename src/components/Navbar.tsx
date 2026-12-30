@@ -62,8 +62,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
             xmlns="http://www.w3.org/2000/svg"
             className="transition-transform duration-300 group-hover:scale-105 shrink-0"
           >
-            <path d="M7.2 26H0L9.2 2H16.4L7.2 26Z" fill="#ED0E1F" />
-            <path d="M22.8 26H15.6L24.8 2H32L22.8 26Z" fill="#ED0E1F" />
+            <path d="M7.2 26H0L9.2 2H16.4L7.2 26Z" fill="#0A0A0C" />
+            <path d="M22.8 26H15.6L24.8 2H32L22.8 26Z" fill="#0A0A0C" />
           </svg>
           <div className="flex flex-col leading-none">
             <span className="font-display text-[19px] font-extrabold tracking-tight text-[#0A0A0C]">
@@ -94,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
                   <motion.span
                     layoutId="nav-red-underline"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#ED0E1F] rounded-full"
+                    className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#0A0A0C] rounded-full"
                   />
                 )}
               </a>
@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
         <div className="hidden md:flex items-center">
           <button
             onClick={onOpenContactModal}
-            className="group inline-flex items-center justify-center bg-[#0A0A0C] text-white px-6 py-2.5 rounded-full text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-[#ED0E1F] transition-all duration-300 active:scale-95 cursor-pointer"
+            className="group inline-flex items-center justify-center bg-[#0A0A0C] text-white px-6 py-2.5 rounded-full text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-[#27272A] transition-all duration-300 active:scale-95 cursor-pointer"
           >
             <span>Make a Wish</span>
             <ArrowRight size={14} className="ml-2 group-hover:translate-x-0.5 transition-transform duration-300" />
@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
         <div className="flex md:hidden items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#0A0A0C] hover:text-[#ED0E1F] transition-colors"
+            className="p-2 text-[#0A0A0C] hover:text-[#0A0A0C] transition-colors"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -141,10 +141,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-display text-xl font-bold text-[#0A0A0C] hover:text-[#ED0E1F] transition-colors flex items-center justify-between"
+                  className="font-display text-xl font-bold text-[#0A0A0C] hover:text-[#0A0A0C] transition-colors flex items-center justify-between"
                 >
                   <span>{link.name}</span>
-                  <span className="text-xs font-mono tracking-widest text-[#ED0E1F]">
+                  <span className="text-xs font-mono tracking-widest text-[#0A0A0C]">
                     0{idx + 1}
                   </span>
                 </a>
@@ -155,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
                     setMobileMenuOpen(false);
                     if (onOpenContactModal) onOpenContactModal();
                   }}
-                  className="w-full inline-flex items-center justify-center bg-[#ED0E1F] text-white py-3.5 rounded-full text-sm font-semibold"
+                  className="w-full inline-flex items-center justify-center bg-[#0A0A0C] text-white py-3.5 rounded-full text-sm font-semibold"
                 >
                   <span>Make a Wish</span>
                   <ArrowRight size={14} className="ml-2" />

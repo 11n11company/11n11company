@@ -45,12 +45,12 @@ export const Philosophy: React.FC = () => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#ED0E1F] block mb-4">
+          <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C] block mb-4">
             More Than Development
           </span>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight leading-[1.08] mb-6">
             We turn ideas into{' '}
-            <span className="text-[#ED0E1F]">digital businesses.</span>
+            <span className="text-[#0A0A0C]">digital businesses.</span>
           </h2>
           <p className="font-sans text-base text-[#525560] leading-relaxed">
             At 11 n 11 Company, we seamlessly unify aesthetic rigor, strong systems engineering, and scalable digital solutions to transform ambitious concepts into durable, market-defining companies.
@@ -69,16 +69,16 @@ export const Philosophy: React.FC = () => {
               className="group bg-white hover:bg-[#FAFAFC] p-8 sm:p-11 transition-colors duration-300 flex flex-col justify-between min-h-[220px]"
             >
               <div className="flex items-center justify-between mb-9">
-                <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#FFF1F2] border border-[#FECDD3] text-[#ED0E1F] group-hover:bg-[#ED0E1F] group-hover:text-white group-hover:border-[#ED0E1F] transition-colors duration-300">
+                <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#0A0A0C] group-hover:bg-[#0A0A0C] group-hover:text-white group-hover:border-[#0A0A0C] transition-colors duration-300">
                   {item.icon}
                 </div>
-                <span className="font-display text-2xl font-extrabold text-[#D4D7DF] group-hover:text-[#ED0E1F] transition-colors">
+                <span className="font-display text-2xl font-extrabold text-[#D4D7DF] group-hover:text-[#0A0A0C] transition-colors">
                   {item.num}
                 </span>
               </div>
 
               <div>
-                <h3 className="font-display text-2xl text-[#0A0A0C] font-bold tracking-tight mb-2.5 group-hover:text-[#ED0E1F] transition-colors">
+                <h3 className="font-display text-2xl text-[#0A0A0C] font-bold tracking-tight mb-2.5 group-hover:text-[#0A0A0C] transition-colors">
                   {item.title}
                 </h3>
                 <p className="font-sans text-sm text-[#525560] leading-relaxed max-w-md">

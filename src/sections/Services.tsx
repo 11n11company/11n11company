@@ -59,7 +59,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
           className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-6"
         >
           <div>
-            <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#ED0E1F] block mb-3">
+            <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C] block mb-3">
               Capabilities
             </span>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight">
@@ -70,12 +70,12 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
           <div>
             <a
               href="#contact"
-              className="group inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0C] hover:text-[#ED0E1F] transition-colors pb-1 border-b-2 border-[#ED0E1F]"
+              className="group inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0C] hover:text-[#0A0A0C] transition-colors pb-1 border-b-2 border-[#0A0A0C]"
             >
               <span>Explore All Services</span>
               <ArrowRight
                 size={14}
-                className="ml-2 text-[#ED0E1F] group-hover:translate-x-1 transition-transform duration-300"
+                className="ml-2 text-[#0A0A0C] group-hover:translate-x-1 transition-transform duration-300"
               />
             </a>
           </div>

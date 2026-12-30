@@ -6,6 +6,9 @@ import { ProjectCard, ProjectItem } from '../components/ProjectCard';
 import oxentraImg from '../assets/projects/oxentra-pharma.png';
 import pattyImg from '../assets/projects/patty-project.png';
 import fastrackImg from '../assets/projects/fastrack-eduhub.png';
+import slideSocietyImg from '../assets/projects/slide-society.jpg';
+import serisHubImg from '../assets/projects/seris-hub.jpg';
+import eightItCafeImg from '../assets/projects/8itcafe.jpg';
 
 export const Projects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -44,6 +47,59 @@ export const Projects: React.FC = () => {
       year: '2026',
       link: 'https://www.fastrackeduhub.com/',
     },
+    {
+      id: '04',
+      title: 'SlideSociety',
+      category: 'Automotive & E-Commerce',
+      tags: ['E-Commerce', 'Sim Racing Configurator'],
+      description:
+        'High-octane sim racing cockpit storefront featuring custom P1-X setup building, accessories, and bundle experiences.',
+      imageUrl: slideSocietyImg,
+      year: '2026',
+      link: 'https://slidesociety.vercel.app/',
+    },
+    {
+      id: '05',
+      title: "Seri's Hub",
+      category: 'Food & Bakery',
+      tags: ['E-Commerce', 'Brand Flagship'],
+      description:
+        'Artisan desserts and classic cookies digital storefront designed to blend warmth, craft, and effortless online ordering.',
+      imageUrl: serisHubImg,
+      year: '2026',
+      link: 'https://seri-s-hub-web.vercel.app/',
+    },
+    {
+      id: '06',
+      title: '8itcafe',
+      category: 'Cafe & Hospitality',
+      tags: ['Brand Flagship', 'Franchise Platform'],
+      description:
+        'A bold coffee brand experience showcasing signature brews, menu discovery, craft stories, and franchise inquiries.',
+      imageUrl: eightItCafeImg,
+      year: '2026',
+      link: 'https://8it-cafe-website.vercel.app/',
+    },
+    {
+      id: '05',
+      title: "Seri's Hub",
+      category: 'Food & Bakery',
+      tags: ['E-Commerce', 'Brand Flagship'],
+      description:
+        'Artisan desserts and classic cookies digital storefront designed to blend warmth, craft, and effortless online ordering.',
+      imageUrl: serisHubImg,
+      year: '2026',
+    },
+    {
+      id: '06',
+      title: '8itcafe',
+      category: 'Cafe & Hospitality',
+      tags: ['Brand Flagship', 'Franchise Platform'],
+      description:
+        'A bold coffee brand experience showcasing signature brews, menu discovery, craft stories, and franchise inquiries.',
+      imageUrl: eightItCafeImg,
+      year: '2026',
+    },
   ];
 
   const [featuredProject, ...secondaryProjects] = projectsData;
@@ -60,24 +116,24 @@ export const Projects: React.FC = () => {
           className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-6"
         >
           <div>
-            <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#ED0E1F] block mb-3">
+            <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C] block mb-3">
               Selected Work
             </span>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight leading-tight">
               Real businesses.{' '}
-              <span className="text-[#ED0E1F]">Real products.</span>
+              <span className="text-[#0A0A0C]">Real products.</span>
             </h2>
           </div>
 
           <div>
             <a
               href="#contact"
-              className="group inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0C] hover:text-[#ED0E1F] transition-colors pb-1 border-b-2 border-[#ED0E1F]"
+              className="group inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0C] hover:text-[#0A0A0C] transition-colors pb-1 border-b-2 border-[#0A0A0C]"
             >
               <span>View All Projects</span>
               <ArrowRight
                 size={14}
-                className="ml-2 text-[#ED0E1F] group-hover:translate-x-1 transition-transform duration-300"
+                className="ml-2 text-[#0A0A0C] group-hover:translate-x-1 transition-transform duration-300"
               />
             </a>
           </div>
@@ -98,7 +154,7 @@ export const Projects: React.FC = () => {
           />
         </motion.div>
 
-        {/* 2-Column Gallery Below */}
+        {/* Projects Gallery Below (2x2 Grid) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {secondaryProjects.map((project, idx) => (
             <motion.div
@@ -152,7 +208,7 @@ export const Projects: React.FC = () => {
               </div>
               <div className="flex gap-3 mb-2">
                 {selectedProject.tags.map((t) => (
-                  <span key={t} className="text-[11px] uppercase tracking-[0.14em] font-bold text-[#ED0E1F]">
+                  <span key={t} className="text-[11px] uppercase tracking-[0.14em] font-bold text-[#0A0A0C]">
                     {t}
                   </span>
                 ))}
@@ -169,7 +225,7 @@ export const Projects: React.FC = () => {
                     href={selectedProject.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#ED0E1F] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#D10A19] transition-all duration-300 shadow-[0_10px_24px_-6px_rgba(237,14,31,0.45)]"
+                    className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0A0A0C] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#27272A] transition-all duration-300 shadow-[0_10px_24px_-6px_rgba(10,10,12,0.45)]"
                   >
                     <span>Visit Live Website</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />

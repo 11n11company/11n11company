@@ -158,24 +158,24 @@ export const RotatingGlobe: React.FC<{ className?: string }> = ({ className = ''
       const start = isFront ? -0.02 : Math.PI - 0.02;
       const end = isFront ? Math.PI + 0.02 : Math.PI * 2 + 0.02;
 
-      // Soft outer red ambient glow
+      // Soft outer silver-black ambient glow
       ctx.beginPath();
       ctx.ellipse(0, 0, ringRx, ringRy, 0, start, end);
-      ctx.strokeStyle = isFront ? 'rgba(237, 14, 31, 0.28)' : 'rgba(237, 14, 31, 0.16)';
-      ctx.lineWidth = isFront ? 12 : 8;
+      ctx.strokeStyle = isFront ? 'rgba(10, 10, 12, 0.22)' : 'rgba(10, 10, 12, 0.12)';
+      ctx.lineWidth = isFront ? 10 : 7;
       ctx.stroke();
 
       // Secondary inner halo
       ctx.beginPath();
       ctx.ellipse(0, 0, ringRx, ringRy, 0, start, end);
-      ctx.strokeStyle = isFront ? 'rgba(255, 65, 80, 0.55)' : 'rgba(220, 25, 42, 0.35)';
-      ctx.lineWidth = isFront ? 4.5 : 3;
+      ctx.strokeStyle = isFront ? 'rgba(24, 24, 27, 0.5)' : 'rgba(82, 82, 91, 0.35)';
+      ctx.lineWidth = isFront ? 4 : 2.5;
       ctx.stroke();
 
       // Crisp bright core ring
       ctx.beginPath();
       ctx.ellipse(0, 0, ringRx, ringRy, 0, start, end);
-      ctx.strokeStyle = isFront ? '#FF4D5A' : '#E01E2E';
+      ctx.strokeStyle = isFront ? '#0A0A0C' : '#3F3F46';
       ctx.lineWidth = isFront ? 2 : 1.5;
       ctx.stroke();
 
@@ -185,13 +185,13 @@ export const RotatingGlobe: React.FC<{ className?: string }> = ({ className = ''
       if (pulseOnThisHalf) {
         const px = ringRx * Math.cos(normPulse);
         const py = ringRy * Math.sin(normPulse);
-        const glow = ctx.createRadialGradient(px, py, 0, px, py, 16);
+        const glow = ctx.createRadialGradient(px, py, 0, px, py, 14);
         glow.addColorStop(0, 'rgba(255, 255, 255, 1)');
-        glow.addColorStop(0.28, 'rgba(255, 55, 70, 0.9)');
-        glow.addColorStop(1, 'rgba(237, 14, 31, 0)');
+        glow.addColorStop(0.35, 'rgba(147, 197, 253, 0.8)');
+        glow.addColorStop(1, 'rgba(10, 10, 12, 0)');
         ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(px, py, 16, 0, Math.PI * 2);
+        ctx.arc(px, py, 14, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -205,10 +205,10 @@ export const RotatingGlobe: React.FC<{ className?: string }> = ({ className = ''
     const render = () => {
       ctx.clearRect(0, 0, size, size);
 
-      // Soft floor drop shadow with gentle crimson bounce
+      // Soft floor drop shadow with subtle ocean-blue tint
       const shadow = ctx.createRadialGradient(cx, cy + R + 32, 6, cx, cy + R + 32, 128);
-      shadow.addColorStop(0, 'rgba(237, 14, 31, 0.26)');
-      shadow.addColorStop(0.38, 'rgba(15, 16, 20, 0.14)');
+      shadow.addColorStop(0, 'rgba(15, 46, 115, 0.22)');
+      shadow.addColorStop(0.45, 'rgba(10, 10, 12, 0.12)');
       shadow.addColorStop(1, 'rgba(255, 255, 255, 0)');
       ctx.save();
       ctx.translate(cx, cy + R + 32);
@@ -220,22 +220,32 @@ export const RotatingGlobe: React.FC<{ className?: string }> = ({ className = ''
       ctx.fill();
       ctx.restore();
 
+      // Soft outer atmospheric blue halo behind sphere
+      const atmoGrad = ctx.createRadialGradient(cx, cy, R - 4, cx, cy, R + 18);
+      atmoGrad.addColorStop(0, 'rgba(59, 130, 246, 0.22)');
+      atmoGrad.addColorStop(0.6, 'rgba(59, 130, 246, 0.06)');
+      atmoGrad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+      ctx.fillStyle = atmoGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R + 18, 0, Math.PI * 2);
+      ctx.fill();
+
       // Back half of orbital ring
       drawOrbitHalf(false, pulse);
 
-      // Sleek graphite-charcoal 3D sphere with rich studio lighting
+      // Deep sapphire / royal ocean-blue 3D sphere with rich studio lighting
       const sphereGrad = ctx.createRadialGradient(
-        cx - R * 0.34,
+        cx - R * 0.36,
         cy - R * 0.38,
-        R * 0.08,
+        R * 0.06,
         cx,
         cy,
         R
       );
-      sphereGrad.addColorStop(0, '#555863');
-      sphereGrad.addColorStop(0.32, '#2B2D35');
-      sphereGrad.addColorStop(0.68, '#141519');
-      sphereGrad.addColorStop(1, '#12080A');
+      sphereGrad.addColorStop(0, '#3B82F6');
+      sphereGrad.addColorStop(0.28, '#1D4ED8');
+      sphereGrad.addColorStop(0.65, '#0F2E73');
+      sphereGrad.addColorStop(1, '#07173B');
 
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -248,36 +258,37 @@ export const RotatingGlobe: React.FC<{ className?: string }> = ({ className = ''
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
       ctx.clip();
 
-      // Subtle red bottom reflection bounce inside the sphere
+      // Subtle cool rim reflection at bottom of ocean sphere
       const rimGrad = ctx.createRadialGradient(
         cx + 8,
         cy + R - 10,
         6,
         cx + 4,
         cy + R - 12,
-        R * 0.92
+        R * 0.78
       );
-      rimGrad.addColorStop(0, 'rgba(237, 14, 31, 0.62)');
-      rimGrad.addColorStop(0.4, 'rgba(237, 14, 31, 0.20)');
-      rimGrad.addColorStop(1, 'rgba(237, 14, 31, 0)');
+      rimGrad.addColorStop(0, 'rgba(147, 197, 253, 0.28)');
+      rimGrad.addColorStop(0.45, 'rgba(59, 130, 246, 0.10)');
+      rimGrad.addColorStop(1, 'rgba(59, 130, 246, 0)');
       ctx.fillStyle = rimGrad;
       ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
 
-      // Soft upper-left atmospheric rim sheen
+      // Soft upper-left cyan-white atmospheric rim sheen
       const sheenGrad = ctx.createRadialGradient(
-        cx - R * 0.55,
-        cy - R * 0.55,
-        10,
+        cx - R * 0.52,
+        cy - R * 0.54,
+        8,
         cx,
         cy,
         R
       );
-      sheenGrad.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
-      sheenGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
+      sheenGrad.addColorStop(0, 'rgba(191, 219, 254, 0.32)');
+      sheenGrad.addColorStop(0.5, 'rgba(147, 197, 253, 0.06)');
+      sheenGrad.addColorStop(1, 'rgba(147, 197, 253, 0)');
       ctx.fillStyle = sheenGrad;
       ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
 
-      // Render high-density white halftone continent dots
+      // Render crisp white halftone continent dots
       const cosR = Math.cos(rotation);
       const sinR = Math.sin(rotation);
 
@@ -292,26 +303,21 @@ export const RotatingGlobe: React.FC<{ className?: string }> = ({ className = ''
 
         const px = cx + x1 * (R - 1);
         const py = cy - y2 * (R - 1);
-        const alpha = 0.2 + z2 * 0.78;
-        const dotR = 0.9 + z2 * 0.65;
+        const alpha = 0.28 + z2 * 0.72;
+        const dotR = 0.95 + z2 * 0.65;
 
-        // Subtle warm-pink tint near bottom red bounce light
-        const redInfluence = Math.max(0, (py - (cy + R * 0.28)) / (R * 0.72));
-        const g = Math.round(248 - redInfluence * 45);
-        const b = Math.round(252 - redInfluence * 52);
-
-        ctx.fillStyle = `rgba(255, ${g}, ${b}, ${alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(px, py, dotR, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
 
-      // Subtle glossy outline around sphere
+      // Subtle luminous sky-blue outline around sphere
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(147, 197, 253, 0.35)';
+      ctx.lineWidth = 1.25;
       ctx.stroke();
 
       // Front half of orbital ring

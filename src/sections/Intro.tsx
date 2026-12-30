@@ -17,17 +17,17 @@ export const Intro: React.FC = () => {
           >
             <div className="flex items-center gap-4 mb-6">
               <span className="font-display text-5xl sm:text-6xl text-[#0A0A0C] font-extrabold tracking-tight">
-                11<span className="text-[#ED0E1F]">:</span>11
+                11<span className="text-[#0A0A0C]">:</span>11
               </span>
               <div className="h-8 w-[1px] bg-[#D4D7DF]" />
-              <span className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#ED0E1F]">
+              <span className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#0A0A0C]">
                 A Moment to Make a Wish
               </span>
             </div>
 
             <blockquote className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#0A0A0C] font-extrabold leading-[1.12] tracking-tight mb-7">
               Great things{' '}
-              <span className="text-[#ED0E1F]">
+              <span className="text-[#0A0A0C]">
                 begin with a simple wish.
               </span>
             </blockquote>
@@ -39,12 +39,12 @@ export const Intro: React.FC = () => {
             <div className="flex items-center gap-8 pt-6 border-t border-[#E6E8ED]">
               <a
                 href="#philosophy"
-                className="group inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0C] hover:text-[#ED0E1F] transition-colors"
+                className="group inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0C] hover:text-[#0A0A0C] transition-colors"
               >
                 <span>Our Story</span>
                 <ArrowRight
                   size={14}
-                  className="ml-2 text-[#ED0E1F] group-hover:translate-x-1.5 transition-transform duration-300"
+                  className="ml-2 text-[#0A0A0C] group-hover:translate-x-1.5 transition-transform duration-300"
                 />
               </a>
 
@@ -76,7 +76,7 @@ export const Intro: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/65 via-transparent to-transparent" />
 
                 <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-[#E6E8ED] rounded-2xl p-5 sm:p-6 shadow-sm">
-                  <span className="text-[10px] uppercase tracking-[0.22em] font-sans text-[#ED0E1F] block mb-1 font-bold">
+                  <span className="text-[10px] uppercase tracking-[0.22em] font-sans text-[#0A0A0C] block mb-1 font-bold">
                     Origin & Structure
                   </span>
                   <p className="font-display text-xl sm:text-2xl text-[#0A0A0C] font-bold tracking-tight">
