@@ -36,9 +36,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             loading="lazy"
           />
-          <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#E6E8ED] text-[10px] font-bold uppercase tracking-widest text-[#0A0A0C] shadow-sm">
-            Featured · {project.id} / {project.year}
-          </div>
         </div>
 
         <div className="lg:col-span-5 p-8 sm:p-10 lg:p-12 flex flex-col justify-between">

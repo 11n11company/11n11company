@@ -82,8 +82,6 @@ export const Projects: React.FC = () => {
     },
   ];
 
-  const [featuredProject, ...secondaryProjects] = projectsData;
-
   return (
     <section id="projects" className="py-24 sm:py-32 bg-[#F7F8FA] border-t border-[#E6E8ED]">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
@@ -119,30 +117,15 @@ export const Projects: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Featured Full-Width Case Study */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8"
-        >
-          <ProjectCard
-            project={featuredProject}
-            featured
-            onOpenDetail={(p) => setSelectedProject(p)}
-          />
-        </motion.div>
-
-        {/* Projects Gallery Below (2x2 Grid) */}
+        {/* Projects Grid (Balanced 2x3 Grid) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {secondaryProjects.map((project, idx) => (
+          {projectsData.map((project, idx) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, delay: (idx % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
               <ProjectCard
                 project={project}
