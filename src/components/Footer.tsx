@@ -10,22 +10,13 @@ export const Footer: React.FC = () => {
         {/* Top Statement Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between pb-14 border-b border-white/10 gap-8">
           <div>
-            <a href="#home" className="inline-flex items-center gap-3 mb-6 select-none">
-              <svg width="32" height="28" viewBox="0 0 32 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M7.2 26H0L9.2 2H16.4L7.2 26Z" fill="#FFFFFF" />
-                <path d="M22.8 26H15.6L24.8 2H32L22.8 26Z" fill="#FFFFFF" />
-              </svg>
-              <div className="flex flex-col leading-none">
-                <span className="font-display text-[19px] font-extrabold tracking-tight text-white">
-                  11 N 11
-                </span>
-                <span className="font-sans text-[10px] font-bold tracking-[0.22em] text-white/80 uppercase mt-0.5">
-                  COMPANY
-                </span>
-              </div>
+            <a href="#home" className="inline-block mb-6 select-none">
+              <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                11N11
+              </span>
             </a>
             <p className="font-display text-3xl sm:text-4xl lg:text-5xl text-white font-bold tracking-tight">
-              Make a Wish. <span className="text-white/60">We Build It.</span>
+              Digital Products <span className="text-white/55">for a Modern World.</span>
             </p>
           </div>
 
