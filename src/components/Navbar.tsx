@@ -53,10 +53,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between">
-        {/* LEFT: MINIMALIST WORDMARK */}
-        <a href="#home" className="select-none group">
-          <span className="font-display text-xl sm:text-[22px] font-extrabold tracking-tight text-white group-hover:opacity-80 transition-opacity">
+        {/* LEFT: PROMINENT BRAND WORDMARK */}
+        <a href="#home" className="select-none group flex flex-col leading-none">
+          <span className="font-display text-2xl sm:text-[30px] font-extrabold tracking-tight text-white group-hover:opacity-80 transition-opacity">
             11n11
+          </span>
+          <span className="font-sans text-[9px] sm:text-[10px] font-semibold tracking-[0.3em] text-white/65 uppercase mt-0.5">
+            COMPANY
           </span>
         </a>
 
