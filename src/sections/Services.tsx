@@ -13,7 +13,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
       number: '01',
       tag: 'Flagships & Brand',
       span: 'lg:col-span-7',
-      icon: <Globe size={22} strokeWidth={1.35} />,
+      icon: <Globe size={22} strokeWidth={1.8} />,
       title: 'Web Experiences',
       description:
         'Bespoke digital flagships, brand platforms, and high-performance interactive websites engineered to leave lasting impressions.',
@@ -22,7 +22,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
       number: '02',
       tag: 'iOS & Android',
       span: 'lg:col-span-5',
-      icon: <Smartphone size={22} strokeWidth={1.35} />,
+      icon: <Smartphone size={22} strokeWidth={1.8} />,
       title: 'Mobile Applications',
       description:
         'Intuitive iOS and Android applications created with meticulous gesture design, fluid transitions, and rock-solid native architectures.',
@@ -31,7 +31,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
       number: '03',
       tag: 'Cloud Platforms',
       span: 'lg:col-span-5',
-      icon: <Layers size={22} strokeWidth={1.35} />,
+      icon: <Layers size={22} strokeWidth={1.8} />,
       title: 'SaaS Products',
       description:
         'Complex web platforms, dashboards, and scalable multi-tenant software systems designed for optimal user retention and velocity.',
@@ -40,7 +40,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
       number: '04',
       tag: 'LLM & Agents',
       span: 'lg:col-span-7',
-      icon: <Cpu size={22} strokeWidth={1.35} />,
+      icon: <Cpu size={22} strokeWidth={1.8} />,
       title: 'AI & Automation',
       description:
         'Intelligent agent workflows, custom LLM interfaces, and autonomous business processes that scale operational output effortlessly.',
@@ -48,21 +48,21 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
   ];
 
   return (
-    <section id="services" className="py-24 sm:py-32 bg-[#F8F6F1] border-t border-[#E9E4D8]">
-      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10">
+    <section id="services" className="py-24 sm:py-32 bg-white border-t border-[#E6E8ED]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-6"
+          className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-6"
         >
           <div>
-            <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#A38348] block mb-3">
-              CAPABILITIES
+            <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#ED0E1F] block mb-3">
+              Capabilities
             </span>
-            <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#181714] tracking-tight">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight">
               What We Build
             </h2>
           </div>
@@ -70,12 +70,12 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
           <div>
             <a
               href="#contact"
-              className="group inline-flex items-center text-xs font-semibold uppercase tracking-[0.16em] text-[#181714] hover:text-[#A38348] transition-colors pb-1 border-b border-[#C5A56A]"
+              className="group inline-flex items-center text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0C] hover:text-[#ED0E1F] transition-colors pb-1 border-b-2 border-[#ED0E1F]"
             >
               <span>Explore All Services</span>
               <ArrowRight
                 size={14}
-                className="ml-2 text-[#C5A56A] group-hover:translate-x-1 transition-transform duration-300"
+                className="ml-2 text-[#ED0E1F] group-hover:translate-x-1 transition-transform duration-300"
               />
             </a>
           </div>
@@ -98,7 +98,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                 icon={service.icon}
                 title={service.title}
                 description={service.description}
-                className="h-full min-h-[290px]"
+                className="h-full min-h-[280px]"
                 onSelect={() => onSelectService?.(service.title)}
               />
             </motion.div>

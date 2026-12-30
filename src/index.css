@@ -7,57 +7,34 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #F8F6F1;
-    color: #181714;
+    background-color: #FFFFFF;
+    color: #0A0A0C;
   }
 
   body {
-    background-color: #F8F6F1;
-    color: #181714;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FFFFFF;
+    color: #0A0A0C;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
   ::selection {
-    background-color: #C5A56A;
+    background-color: #ED0E1F;
     color: #FFFFFF;
   }
 }
 
 @layer utilities {
-  .font-serif-editorial {
-    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-  }
-
-  .text-subtle {
-    color: #5C5850;
-  }
-
-  .border-agency {
-    border-color: #E9E4D8;
-  }
-
-  .gold-gradient-text {
-    background: linear-gradient(95deg, #181714 0%, #5B4A2E 42%, #C5A56A 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .soft-card-shadow {
-    box-shadow: 0 24px 60px -18px rgba(28, 25, 19, 0.11), 0 4px 16px -4px rgba(28, 25, 19, 0.04);
-  }
-
-  /* Custom subtle scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #F8F6F1;
+    background: #F7F8FA;
   }
   ::-webkit-scrollbar-thumb {
-    background: #D8D1C3;
+    background: #D4D7DF;
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #C5A56A;
+    background: #ED0E1F;
   }
 }

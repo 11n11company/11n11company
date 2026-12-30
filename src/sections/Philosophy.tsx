@@ -6,28 +6,28 @@ export const Philosophy: React.FC = () => {
   const principles = [
     {
       num: '01',
-      icon: <Compass size={22} strokeWidth={1.35} />,
+      icon: <Compass size={22} strokeWidth={1.8} />,
       title: 'Thoughtful Design',
       description:
-        'Every pixel and layout choice stems from clarity, functional empathy, and timeless editorial restraint.',
+        'Every pixel and layout choice stems from clarity, functional empathy, and timeless precision.',
     },
     {
       num: '02',
-      icon: <Code2 size={22} strokeWidth={1.35} />,
+      icon: <Code2 size={22} strokeWidth={1.8} />,
       title: 'Strong Engineering',
       description:
         'Clean, maintainable, high-performance codebases built to endure heavy workloads and technical evolution.',
     },
     {
       num: '03',
-      icon: <TrendingUp size={22} strokeWidth={1.35} />,
+      icon: <TrendingUp size={22} strokeWidth={1.8} />,
       title: 'Scalable Products',
       description:
         'Architectures engineered from day one to scale user volume, transactional load, and organizational complexity.',
     },
     {
       num: '04',
-      icon: <Sparkles size={22} strokeWidth={1.35} />,
+      icon: <Sparkles size={22} strokeWidth={1.8} />,
       title: 'Intelligent Automation',
       description:
         'Leveraging modern AI systems and workflows to eradicate operational bottlenecks and compound business value.',
@@ -35,30 +35,30 @@ export const Philosophy: React.FC = () => {
   ];
 
   return (
-    <section id="philosophy" className="py-24 sm:py-32 bg-[#F8F6F1] border-t border-[#E9E4D8]">
-      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* Centered Header Statement */}
+    <section id="philosophy" className="py-24 sm:py-32 bg-white border-t border-[#E6E8ED]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+        {/* Centered Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-3xl mx-auto mb-16 sm:mb-20"
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#A38348] block mb-4">
-            MORE THAN DEVELOPMENT
+          <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#ED0E1F] block mb-4">
+            More Than Development
           </span>
-          <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[60px] font-normal text-[#181714] tracking-tight leading-[1.08] mb-6">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight leading-[1.08] mb-6">
             We turn ideas into{' '}
-            <span className="italic font-light text-[#C5A56A]">digital businesses.</span>
+            <span className="text-[#ED0E1F]">digital businesses.</span>
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#5C5850] leading-relaxed font-normal">
-            At 11 n 11 Company, we believe modern software should feel as bespoke as architectural design. We seamlessly unify aesthetic rigor, rigorous systems engineering, and scalable digital solutions to transform visionary concepts into durable, market-defining companies.
+          <p className="font-sans text-base text-[#525560] leading-relaxed">
+            At 11 n 11 Company, we seamlessly unify aesthetic rigor, strong systems engineering, and scalable digital solutions to transform ambitious concepts into durable, market-defining companies.
           </p>
         </motion.div>
 
-        {/* Soft White 2x2 Floating Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#ECE7DC] border border-[#EFECE4] rounded-[32px] overflow-hidden shadow-[0_24px_60px_-18px_rgba(28,25,19,0.09)]">
+        {/* Shared-Border 2x2 Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#E6E8ED] border border-[#E6E8ED] rounded-3xl overflow-hidden shadow-[0_14px_38px_-16px_rgba(10,10,12,0.07)]">
           {principles.map((item, idx) => (
             <motion.div
               key={item.title}
@@ -66,22 +66,22 @@ export const Philosophy: React.FC = () => {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, delay: idx * 0.08 }}
-              className="group bg-white hover:bg-[#FDFCFA] p-8 sm:p-12 transition-colors duration-300 flex flex-col justify-between min-h-[240px]"
+              className="group bg-white hover:bg-[#FAFAFC] p-8 sm:p-11 transition-colors duration-300 flex flex-col justify-between min-h-[220px]"
             >
-              <div className="flex items-center justify-between mb-10">
-                <div className="w-11 h-11 flex items-center justify-center rounded-2xl border border-[#EDE6D8] bg-[#FAF8F3] text-[#C5A56A] group-hover:bg-[#C5A56A] group-hover:text-white group-hover:border-[#C5A56A] transition-colors duration-300">
+              <div className="flex items-center justify-between mb-9">
+                <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#FFF1F2] border border-[#FECDD3] text-[#ED0E1F] group-hover:bg-[#ED0E1F] group-hover:text-white group-hover:border-[#ED0E1F] transition-colors duration-300">
                   {item.icon}
                 </div>
-                <span className="font-serif-editorial text-3xl text-[#DDD6C7] group-hover:text-[#C5A56A] transition-colors">
+                <span className="font-display text-2xl font-extrabold text-[#D4D7DF] group-hover:text-[#ED0E1F] transition-colors">
                   {item.num}
                 </span>
               </div>
 
               <div>
-                <h3 className="font-serif-editorial text-2xl sm:text-3xl text-[#181714] font-normal tracking-tight mb-3 group-hover:text-[#A38348] transition-colors">
+                <h3 className="font-display text-2xl text-[#0A0A0C] font-bold tracking-tight mb-2.5 group-hover:text-[#ED0E1F] transition-colors">
                   {item.title}
                 </h3>
-                <p className="font-sans text-xs sm:text-[13px] text-[#5C5850] leading-relaxed font-normal max-w-md">
+                <p className="font-sans text-sm text-[#525560] leading-relaxed max-w-md">
                   {item.description}
                 </p>
               </div>

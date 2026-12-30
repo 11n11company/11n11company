@@ -14,9 +14,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    company: '',
     wish: '',
-    budget: '$10k - $25k',
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -67,20 +65,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181714]/45 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A0A0C]/55 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-xl bg-white rounded-[32px] border border-[#EFECE4] shadow-[0_32px_80px_-16px_rgba(28,25,19,0.28)] p-8 sm:p-10 max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-xl bg-white rounded-3xl border border-[#E6E8ED] shadow-[0_32px_80px_-16px_rgba(10,10,12,0.3)] p-8 sm:p-10 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-6 right-6 text-[#8F8A7F] hover:text-[#181714] p-1.5 rounded-full hover:bg-[#FAF9F6] transition-colors"
+              className="absolute top-6 right-6 text-[#7A7E89] hover:text-[#0A0A0C] p-1.5 rounded-full hover:bg-[#F7F8FA] transition-colors"
               aria-label="Close modal"
             >
               <X size={20} />
@@ -88,31 +85,31 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
 
             {submitted ? (
               <div className="py-12 text-center flex flex-col items-center">
-                <CheckCircle size={48} className="text-[#C5A56A] mb-4 stroke-1" />
-                <h3 className="font-serif-editorial text-3xl text-[#181714] font-normal mb-2">
+                <CheckCircle size={48} className="text-[#ED0E1F] mb-4 stroke-[1.5]" />
+                <h3 className="font-display text-3xl text-[#0A0A0C] font-bold mb-2">
                   Wish Received.
                 </h3>
-                <p className="font-sans text-xs text-[#5C5850] max-w-sm leading-relaxed">
+                <p className="font-sans text-sm text-[#525560] max-w-sm leading-relaxed">
                   Thank you for reaching out to 11 n 11 Company. Our partners will review your vision and connect within 24 hours.
                 </p>
               </div>
             ) : (
               <div>
                 <div className="mb-8">
-                  <span className="text-[10px] uppercase font-sans tracking-[0.24em] text-[#C5A56A] font-semibold">
-                    MAKE A WISH
+                  <span className="text-[11px] uppercase font-sans tracking-[0.18em] text-[#ED0E1F] font-bold">
+                    Make a Wish
                   </span>
-                  <h2 className="font-serif-editorial text-3xl sm:text-4xl text-[#181714] font-normal mt-1">
+                  <h2 className="font-display text-3xl sm:text-4xl text-[#0A0A0C] font-extrabold tracking-tight mt-1">
                     Start a Project
                   </h2>
-                  <p className="font-sans text-xs text-[#5C5850] mt-2">
+                  <p className="font-sans text-sm text-[#525560] mt-2">
                     Tell us about the digital experience or product you wish to create.
                   </p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#5C5850] font-semibold mb-2">
+                    <label className="block text-[11px] uppercase font-sans tracking-[0.14em] text-[#0A0A0C] font-bold mb-2">
                       Select Focus
                     </label>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -122,10 +119,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                             type="button"
                             key={item}
                             onClick={() => setService(item)}
-                            className={`text-xs py-2.5 px-3.5 rounded-full border transition-all text-left truncate cursor-pointer ${
+                            className={`text-xs py-2.5 px-3.5 rounded-full border transition-all text-left truncate cursor-pointer font-semibold ${
                               service === item
-                                ? 'border-[#C5A56A] bg-[#C5A56A] text-white font-semibold shadow-[0_6px_16px_-4px_rgba(197,165,106,0.45)]'
-                                : 'border-[#EAE5DA] bg-[#FAF9F6] text-[#5C5850] hover:border-[#C5A56A] hover:text-[#181714]'
+                                ? 'border-[#ED0E1F] bg-[#ED0E1F] text-white shadow-[0_8px_20px_-6px_rgba(237,14,31,0.45)]'
+                                : 'border-[#E6E8ED] bg-[#F7F8FA] text-[#525560] hover:border-[#ED0E1F] hover:text-[#0A0A0C]'
                             }`}
                           >
                             {item}
@@ -137,7 +134,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#5C5850] font-semibold mb-1.5">
+                      <label className="block text-[11px] uppercase font-sans tracking-[0.14em] text-[#0A0A0C] font-bold mb-1.5">
                         Name
                       </label>
                       <input
@@ -146,11 +143,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                         placeholder="Name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-[#FAF9F6] border border-[#E9E4D8] rounded-xl text-[#181714] placeholder:text-[#A39D91] p-3 text-xs focus:border-[#C5A56A] focus:bg-white outline-none focus:outline-none focus:ring-0 transition-colors"
+                        className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#ED0E1F] focus:bg-white outline-none transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#5C5850] font-semibold mb-1.5">
+                      <label className="block text-[11px] uppercase font-sans tracking-[0.14em] text-[#0A0A0C] font-bold mb-1.5">
                         Email
                       </label>
                       <input
@@ -159,13 +156,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                         placeholder="Email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-[#FAF9F6] border border-[#E9E4D8] rounded-xl text-[#181714] placeholder:text-[#A39D91] p-3 text-xs focus:border-[#C5A56A] focus:bg-white outline-none focus:outline-none focus:ring-0 transition-colors"
+                        className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#ED0E1F] focus:bg-white outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[10px] uppercase font-sans tracking-[0.16em] text-[#5C5850] font-semibold mb-1.5">
+                    <label className="block text-[11px] uppercase font-sans tracking-[0.14em] text-[#0A0A0C] font-bold mb-1.5">
                       What is your wish / idea?
                     </label>
                     <textarea
@@ -174,24 +171,24 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                       placeholder="Describe your project, timeline, and goals..."
                       value={formData.wish}
                       onChange={(e) => setFormData({ ...formData, wish: e.target.value })}
-                      className="w-full bg-[#FAF9F6] border border-[#E9E4D8] rounded-xl text-[#181714] placeholder:text-[#A39D91] p-3 text-xs focus:border-[#C5A56A] focus:bg-white outline-none focus:outline-none focus:ring-0 transition-colors resize-none"
+                      className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#ED0E1F] focus:bg-white outline-none transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full group inline-flex items-center justify-center bg-[#C5A56A] text-white py-4 rounded-full text-xs font-semibold uppercase tracking-[0.15em] hover:bg-[#B59458] transition-all duration-300 shadow-[0_14px_30px_-8px_rgba(197,165,106,0.55)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full group inline-flex items-center justify-center bg-[#ED0E1F] text-white py-4 rounded-full text-sm font-semibold hover:bg-[#D10A19] transition-all duration-300 shadow-[0_14px_30px_-8px_rgba(237,14,31,0.5)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 size={14} className="animate-spin mr-2" />
+                        <Loader2 size={15} className="animate-spin mr-2" />
                         <span>Sending Request...</span>
                       </>
                     ) : (
                       <>
                         <span>Make It Happen</span>
-                        <ArrowRight size={14} className="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
+                        <ArrowRight size={15} className="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                       </>
                     )}
                   </button>
