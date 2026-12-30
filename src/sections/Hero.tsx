@@ -20,12 +20,54 @@ export const Hero: React.FC<HeroProps> = () => {
       id="home"
       className="relative min-h-[76vh] lg:min-h-[640px] bg-[#08080A] text-white flex flex-col justify-between overflow-hidden pt-28 sm:pt-32 pb-10 sm:pb-12"
     >
-      {/* Sculptural Dark Glass Arcs Background */}
-      <img
+      {/* Sculptural Dark Glass Arcs Background with Seamless Looping Motion */}
+      <motion.img
         src={heroWaves}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[78%_35%] opacity-95 scale-[1.04]"
+        initial={{ scale: 1.06, x: 0, y: 0, rotate: 0 }}
+        animate={{
+          scale: [1.06, 1.12, 1.08, 1.06],
+          x: [0, -18, 10, 0],
+          y: [0, -12, 8, 0],
+          rotate: [0, 1.6, -0.8, 0],
+        }}
+        transition={{
+          duration: 16,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[78%_35%] opacity-95 will-change-transform"
+      />
+
+      {/* Ambient Silver Rim-Light Pulse */}
+      <motion.div
+        aria-hidden="true"
+        animate={{
+          opacity: [0.12, 0.32, 0.12],
+          scale: [1, 1.08, 1],
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+        className="pointer-events-none absolute -right-24 top-1/4 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,rgba(228,228,231,0.06)_45%,transparent_70%)] blur-3xl will-change-transform"
+      />
+
+      {/* Slow Sweeping Glass Specular Shimmer */}
+      <motion.div
+        aria-hidden="true"
+        animate={{
+          x: ['-120%', '220%'],
+        }}
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+          ease: 'easeInOut',
+          repeatDelay: 2,
+        }}
+        className="pointer-events-none absolute inset-y-0 left-1/3 w-[320px] -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent will-change-transform"
       />
 
       {/* Soft ambient light sheen & dark gradient for exact contrast */}
