@@ -31,8 +31,8 @@ interface ProductsProps {
 }
 
 const BILLING_SCREENS = [
-  { label: 'Order Management', src: billingOrders },
   { label: 'Executive Dashboard', src: billingDashboard },
+  { label: 'Order Management', src: billingOrders },
   { label: 'Invoice Management', src: billingInvoices },
   { label: 'Business Reports', src: billingReports },
   { label: 'Table Management', src: billingTables },
