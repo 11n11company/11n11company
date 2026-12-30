@@ -127,23 +127,26 @@ export const Products: React.FC<ProductsProps> = () => {
     setDemoError(null);
 
     try {
+      const payload = new FormData();
+      payload.append('product', demoProduct || '');
+      payload.append('name', demoForm.name);
+      payload.append('business_name', demoForm.businessName);
+      payload.append('email', demoForm.email);
+      payload.append('phone', demoForm.phone);
+      payload.append(
+        '_subject',
+        `Demo Request: ${demoProduct} — ${demoForm.businessName} (${demoForm.name})`
+      );
+      payload.append('_replyto', demoForm.email);
+      payload.append('_template', 'table');
+      payload.append('_captcha', 'false');
+
       const response = await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          product: demoProduct,
-          name: demoForm.name,
-          business_name: demoForm.businessName,
-          email: demoForm.email,
-          phone: demoForm.phone,
-          _subject: `Demo Request: ${demoProduct} — ${demoForm.businessName} (${demoForm.name})`,
-          _replyto: demoForm.email,
-          _template: 'table',
-          _captcha: 'false',
-        }),
+        body: payload,
       });
 
       const data = await response.json().catch(() => null);
@@ -638,7 +641,7 @@ export const Products: React.FC<ProductsProps> = () => {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md bg-white rounded-3xl border border-[#E6E8ED] shadow-[0_32px_80px_-16px_rgba(10,10,12,0.3)] p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-md bg-white rounded-3xl border border-[#E6E8ED] shadow-[0_32px_80px_-16px_rgba(10,10,12,0.3)] p-6 sm:p-8 max-h-[92vh] overflow-y-auto my-auto"
             >
               <button
                 type="button"

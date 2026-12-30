@@ -24,22 +24,25 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
     setSubmitError(null);
 
     try {
+      const payload = new FormData();
+      payload.append('name', formData.name);
+      payload.append('email', formData.email);
+      payload.append(
+        '_subject',
+        `New Project Request from 11:11 Website: ${service} (${formData.name})`
+      );
+      payload.append('_replyto', formData.email);
+      payload.append('focus_service', service);
+      payload.append('wish_details', formData.wish);
+      payload.append('_template', 'table');
+      payload.append('_captcha', 'false');
+
       const response = await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          _subject: `New Project Request from 11:11 Website: ${service} (${formData.name})`,
-          _replyto: formData.email,
-          focus_service: service,
-          wish_details: formData.wish,
-          _template: 'table',
-          _captcha: 'false',
-        }),
+        body: payload,
       });
 
       const data = await response.json().catch(() => null);

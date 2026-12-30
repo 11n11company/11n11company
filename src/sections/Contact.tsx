@@ -19,22 +19,25 @@ export const Contact: React.FC = () => {
     setSubmitError(null);
 
     try {
+      const payload = new FormData();
+      payload.append('name', formState.name);
+      payload.append('email', formState.email);
+      payload.append(
+        '_subject',
+        `New Inquiry from 11:11 Website: ${formState.subject} (${formState.name})`
+      );
+      payload.append('_replyto', formState.email);
+      payload.append('topic', formState.subject);
+      payload.append('message', formState.message);
+      payload.append('_template', 'table');
+      payload.append('_captcha', 'false');
+
       const response = await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: formState.name,
-          email: formState.email,
-          _subject: `New Inquiry from 11:11 Website: ${formState.subject} (${formState.name})`,
-          _replyto: formState.email,
-          topic: formState.subject,
-          message: formState.message,
-          _template: 'table',
-          _captcha: 'false',
-        }),
+        body: payload,
       });
 
       const data = await response.json().catch(() => null);
