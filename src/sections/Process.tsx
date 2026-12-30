@@ -31,8 +31,8 @@ export const Process: React.FC = () => {
   ];
 
   return (
-    <section id="process" className="py-24 sm:py-32 bg-[#0B0B0F] border-t border-[#22222A]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+    <section id="process" className="py-24 sm:py-32 bg-[#F3F0E8] border-t border-[#E9E4D8]">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Header Row */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -42,23 +42,23 @@ export const Process: React.FC = () => {
           className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-6"
         >
           <div>
-            <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C9A96E] block mb-3">
+            <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#A38348] block mb-3">
               OUR PROCESS
             </span>
-            <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F5F2EB] tracking-tight leading-tight">
+            <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#181714] tracking-tight leading-tight">
               From wish{' '}
-              <span className="italic font-light text-[#DFC28B]">to reality.</span>
+              <span className="italic font-light text-[#C5A56A]">to reality.</span>
             </h2>
           </div>
 
-          <div className="hidden md:flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-[#A19E95] bg-[#141419] border border-[#22222A] px-4 py-2 rounded-full">
+          <div className="hidden md:flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#5C5850] bg-white border border-[#EAE5DA] px-4 py-2 rounded-full shadow-sm">
             <span>Wish</span>
-            <ArrowRight size={11} className="text-[#C9A96E]" />
+            <ArrowRight size={11} className="text-[#C5A56A]" />
             <span>Design</span>
-            <ArrowRight size={11} className="text-[#C9A96E]" />
+            <ArrowRight size={11} className="text-[#C5A56A]" />
             <span>Build</span>
-            <ArrowRight size={11} className="text-[#C9A96E]" />
-            <span className="text-[#C9A96E] font-semibold">Happen</span>
+            <ArrowRight size={11} className="text-[#C5A56A]" />
+            <span className="text-[#A38348] font-semibold">Happen</span>
           </div>
         </motion.div>
 
@@ -67,10 +67,10 @@ export const Process: React.FC = () => {
           {/* Continuous Gold Hairline Connector (Desktop) */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-6 left-6 right-6 h-[1px] bg-gradient-to-r from-[#C9A96E]/60 via-[#2E2E38] to-[#C9A96E]/60"
+            className="hidden lg:block absolute top-6 left-6 right-6 h-[1px] bg-gradient-to-r from-[#C5A56A]/70 via-[#DDD6C7] to-[#C5A56A]/70"
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
             {steps.map((step, idx) => (
               <motion.div
                 key={step.number}
@@ -81,16 +81,16 @@ export const Process: React.FC = () => {
                 className="group flex flex-col"
               >
                 {/* Node Circle */}
-                <div className="w-12 h-12 rounded-full bg-[#0E0E12] border border-[#C9A96E]/50 group-hover:bg-[#C9A96E] group-hover:text-[#070709] text-[#C9A96E] flex items-center justify-center font-mono text-xs font-semibold mb-7 transition-all duration-300 shadow-[0_0_20px_rgba(201,169,110,0.1)]">
+                <div className="w-12 h-12 rounded-full bg-white border border-[#E6DFD0] group-hover:bg-[#C5A56A] group-hover:border-[#C5A56A] group-hover:text-white text-[#A38348] flex items-center justify-center font-mono text-xs font-semibold mb-7 transition-all duration-300 shadow-[0_6px_16px_-4px_rgba(28,25,19,0.08)]">
                   {step.number}
                 </div>
 
                 {/* Card Body */}
-                <div className="bg-[#0E0E12] border border-[#22222A] group-hover:border-[#C9A96E]/40 rounded-2xl p-7 flex-1 transition-colors duration-300">
-                  <h3 className="font-serif-editorial text-2xl sm:text-3xl text-[#F5F2EB] font-normal tracking-tight mb-3 group-hover:text-[#DFC28B] transition-colors">
+                <div className="bg-white border border-[#EFECE4] group-hover:border-[#C5A56A]/55 rounded-[24px] p-7 flex-1 transition-all duration-300 shadow-[0_18px_45px_-16px_rgba(28,25,19,0.07)]">
+                  <h3 className="font-serif-editorial text-2xl sm:text-3xl text-[#181714] font-normal tracking-tight mb-3 group-hover:text-[#A38348] transition-colors">
                     {step.title}
                   </h3>
-                  <p className="font-sans text-xs sm:text-[13px] text-[#A19E95] leading-relaxed font-normal">
+                  <p className="font-sans text-xs sm:text-[13px] text-[#5C5850] leading-relaxed font-normal">
                     {step.description}
                   </p>
                 </div>

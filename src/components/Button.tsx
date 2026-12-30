@@ -27,12 +27,12 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variants = {
     primary:
-      'bg-[#C9A96E] text-[#070709] px-6 sm:px-7 py-3.5 rounded-full hover:bg-[#DFC28B] active:scale-[0.98] shadow-[0_0_24px_rgba(201,169,110,0.2)]',
+      'bg-[#C5A56A] text-white px-6 sm:px-7 py-3.5 rounded-full hover:bg-[#B59458] active:scale-[0.98] shadow-[0_12px_28px_-8px_rgba(197,165,106,0.5)]',
     secondary:
-      'bg-[#141419] text-[#F5F2EB] border border-[#2E2E38] px-6 sm:px-7 py-3.5 rounded-full hover:border-[#C9A96E]/60 hover:bg-[#1A1A21] active:scale-[0.98]',
+      'bg-white text-[#181714] border border-[#E9E4D8] px-6 sm:px-7 py-3.5 rounded-full hover:border-[#C5A56A] active:scale-[0.98] shadow-[0_6px_18px_-8px_rgba(28,25,19,0.08)]',
     outline:
-      'bg-transparent text-[#F5F2EB] border border-[#2E2E38] px-5 sm:px-6 py-3 rounded-full hover:border-[#C9A96E] hover:text-[#C9A96E]',
-    link: 'bg-transparent text-[#F5F2EB] p-0 hover:text-[#C9A96E] group underline-offset-4',
+      'bg-transparent text-[#181714] border border-[#DFD8C8] px-5 sm:px-6 py-3 rounded-full hover:border-[#C5A56A] hover:text-[#A38348]',
+    link: 'bg-transparent text-[#181714] p-0 hover:text-[#C5A56A] group underline-offset-4',
   };
 
   const content = (

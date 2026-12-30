@@ -20,7 +20,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070709] text-[#F5F2EB] selection:bg-[#C9A96E] selection:text-[#070709]">
+    <div className="min-h-screen flex flex-col bg-[#F8F6F1] text-[#181714] selection:bg-[#C5A56A] selection:text-white">
       {/* Editorial Navigation Bar */}
       <Navbar onOpenContactModal={handleOpenContactModal} />
 

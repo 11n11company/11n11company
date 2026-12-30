@@ -27,18 +27,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     return (
       <div
         onClick={() => onOpenDetail?.(project)}
-        className="group grid grid-cols-1 lg:grid-cols-12 bg-[#0E0E12] border border-[#22222A] hover:border-[#C9A96E]/55 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500"
+        className="group grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#EFECE4] hover:border-[#C5A56A]/60 rounded-[32px] overflow-hidden cursor-pointer transition-all duration-500 shadow-[0_24px_60px_-18px_rgba(28,25,19,0.10)] hover:shadow-[0_32px_70px_-18px_rgba(28,25,19,0.16)]"
       >
         {/* Image Side */}
-        <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-[#141419]">
+        <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-[#F3F0E8]">
           <img
             src={project.imageUrl}
             alt={project.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-95 group-hover:opacity-100"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0E0E12]/60 hidden lg:block" />
-          <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#070709]/85 backdrop-blur-md border border-[#2E2E38] text-[10px] font-mono tracking-widest text-[#C9A96E]">
+          <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#EDE8DC] text-[10px] font-mono tracking-widest text-[#A38348] shadow-sm">
             FEATURED — {project.id} / {project.year}
           </div>
         </div>
@@ -50,24 +49,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[10px] uppercase font-sans tracking-[0.18em] text-[#C9A96E] border border-[#C9A96E]/30 bg-[#C9A96E]/10 px-2.5 py-1 rounded-full font-medium"
+                  className="text-[10px] uppercase font-sans tracking-[0.18em] text-[#A38348] border border-[#EAE2D0] bg-[#FAF8F3] px-3 py-1 rounded-full font-medium"
                 >
                   {tag}
                 </span>
               ))}
             </div>
 
-            <h3 className="font-serif-editorial text-3xl sm:text-4xl text-[#F5F2EB] font-normal leading-tight group-hover:text-[#DFC28B] transition-colors mb-4">
+            <h3 className="font-serif-editorial text-3xl sm:text-4xl text-[#181714] font-normal leading-tight group-hover:text-[#A38348] transition-colors mb-4">
               {project.title}
             </h3>
 
-            <p className="font-sans text-xs sm:text-sm text-[#A19E95] leading-relaxed font-normal">
+            <p className="font-sans text-xs sm:text-sm text-[#5C5850] leading-relaxed font-normal">
               {project.description}
             </p>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#22222A] flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E6B64]">
+          <div className="mt-8 pt-6 border-t border-[#F2EFE8] flex items-center justify-between gap-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8F8A7F]">
               {project.category}
             </span>
 
@@ -77,14 +76,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="group/btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C9A96E] text-[#070709] text-xs font-semibold uppercase tracking-wider hover:bg-[#DFC28B] transition-all duration-300"
+                className="group/btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C5A56A] text-white text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-[#B59458] transition-all duration-300 shadow-[0_8px_20px_-6px_rgba(197,165,106,0.5)] shrink-0"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#070709]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-white" />
                 <span>Visit Live</span>
                 <ArrowUpRight size={13} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
               </a>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-xs font-sans uppercase tracking-wider text-[#C9A96E]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-sans uppercase tracking-wider text-[#A38348]">
                 <span>Inspect</span>
                 <ArrowUpRight size={13} />
               </span>
@@ -98,18 +97,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <div
       onClick={() => onOpenDetail?.(project)}
-      className="group flex flex-col bg-[#0E0E12] border border-[#22222A] hover:border-[#C9A96E]/55 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500"
+      className="group flex flex-col bg-white border border-[#EFECE4] hover:border-[#C5A56A]/60 rounded-[28px] overflow-hidden cursor-pointer transition-all duration-500 shadow-[0_20px_50px_-18px_rgba(28,25,19,0.08)] hover:shadow-[0_28px_60px_-18px_rgba(28,25,19,0.14)]"
     >
       {/* Project Image Container */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141419] border-b border-[#22222A]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3F0E8] border-b border-[#F2EFE8]">
         <img
           src={project.imageUrl}
           alt={project.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-95 group-hover:opacity-100"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E12]/70 via-transparent to-transparent opacity-60 group-hover:opacity-25 transition-opacity duration-500" />
-        <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#070709]/85 backdrop-blur-md border border-[#2E2E38] text-[10px] font-mono tracking-widest text-[#C9A96E]">
+        <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-[#EDE8DC] text-[10px] font-mono tracking-widest text-[#A38348] shadow-sm">
           {project.id} — {project.year}
         </div>
       </div>
@@ -121,18 +119,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] uppercase font-sans tracking-[0.18em] text-[#C9A96E]/90 font-medium"
+                className="text-[10px] uppercase font-sans tracking-[0.18em] text-[#A38348] font-medium"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          <h3 className="font-serif-editorial text-2xl sm:text-[28px] text-[#F5F2EB] font-normal leading-snug group-hover:text-[#DFC28B] transition-colors">
+          <h3 className="font-serif-editorial text-2xl sm:text-[28px] text-[#181714] font-normal leading-snug group-hover:text-[#A38348] transition-colors">
             {project.title}
           </h3>
 
-          <p className="font-sans text-xs text-[#A19E95] leading-relaxed mt-2 font-normal line-clamp-2">
+          <p className="font-sans text-xs text-[#5C5850] leading-relaxed mt-2 font-normal line-clamp-2">
             {project.description}
           </p>
         </div>
@@ -143,15 +141,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="group/btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#2E2E38] bg-[#141419] text-xs font-sans font-medium text-[#F5F2EB] hover:bg-[#C9A96E] hover:border-[#C9A96E] hover:text-[#070709] transition-all duration-300 shrink-0 select-none mt-1"
+            className="group/btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E9E4D8] bg-[#FAF9F6] text-xs font-sans font-semibold text-[#181714] hover:bg-[#C5A56A] hover:border-[#C5A56A] hover:text-white transition-all duration-300 shrink-0 select-none mt-1"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[11px] uppercase tracking-wider font-medium">Visit</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-[10px] uppercase tracking-wider font-semibold">Visit</span>
             <ArrowUpRight size={13} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-300" />
           </a>
         ) : (
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#2E2E38] bg-[#141419] text-xs font-sans font-medium text-[#F5F2EB] group-hover:bg-[#C9A96E] group-hover:border-[#C9A96E] group-hover:text-[#070709] transition-all duration-300 shrink-0 select-none mt-1">
-            <span className="text-[11px] uppercase tracking-wider font-medium">Visit</span>
+          <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E9E4D8] bg-[#FAF9F6] text-xs font-sans font-semibold text-[#181714] group-hover:bg-[#C5A56A] group-hover:border-[#C5A56A] group-hover:text-white transition-all duration-300 shrink-0 select-none mt-1">
+            <span className="text-[10px] uppercase tracking-wider font-semibold">Visit</span>
             <ArrowUpRight size={13} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
           </div>
         )}

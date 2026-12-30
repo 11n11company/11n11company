@@ -17,7 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
       setScrolled(window.scrollY > 24);
 
       const sections = ['home', 'about', 'services', 'projects', 'contact'];
-      const scrollPosition = window.scrollY + 140;
+      const scrollPosition = window.scrollY + 160;
 
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -45,40 +45,40 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-10 pt-4 sm:pt-5 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-10 pt-4 sm:pt-6 pointer-events-none">
       <div
-        className={`pointer-events-auto max-w-6xl mx-auto rounded-full transition-all duration-500 px-5 sm:px-7 py-2.5 flex items-center justify-between border ${
+        className={`pointer-events-auto max-w-[1160px] mx-auto rounded-full transition-all duration-500 px-5 sm:px-6 py-2.5 flex items-center justify-between border bg-white/95 backdrop-blur-xl ${
           scrolled
-            ? 'bg-[#0E0E12]/90 backdrop-blur-xl border-[#2A2A34] shadow-[0_16px_48px_rgba(0,0,0,0.65)]'
-            : 'bg-[#0B0B0F]/65 backdrop-blur-md border-[#22222A]/80'
+            ? 'border-[#E6E0D4] shadow-[0_14px_40px_-10px_rgba(28,25,19,0.12)]'
+            : 'border-[#EFECE4] shadow-[0_8px_30px_-8px_rgba(28,25,19,0.06)]'
         }`}
       >
-        {/* LEFT: LOGO */}
-        <a href="#home" className="group flex items-center select-none py-0.5">
+        {/* LEFT: LOGO (Natural dark ink on white) */}
+        <a href="#home" className="group flex items-center select-none pl-1">
           <img
             src={logoImg}
             alt="11 n 11 Company"
-            className="h-8 sm:h-9 w-auto object-contain brightness-0 invert opacity-95 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
+            className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </a>
 
         {/* CENTER: PILL NAVIGATION */}
-        <nav className="hidden md:flex items-center gap-1 bg-[#141419]/80 border border-[#22222A] rounded-full p-1">
+        <nav className="hidden md:flex items-center gap-1 bg-[#FAF9F6] border border-[#EDE8DC] rounded-full p-1">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={`relative px-4 py-1.5 rounded-full font-sans text-xs tracking-[0.04em] transition-colors ${
-                  isActive ? 'text-[#070709] font-semibold' : 'text-[#A19E95] hover:text-[#F5F2EB]'
+                className={`relative px-5 py-1.5 rounded-full font-sans text-xs tracking-[0.02em] transition-colors ${
+                  isActive ? 'text-white font-medium' : 'text-[#5C5850] hover:text-[#181714]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-pill-active"
-                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#C9A96E]"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-[#C5A56A] shadow-[0_4px_12px_rgba(197,165,106,0.35)]"
                   />
                 )}
                 <span className="relative z-10">{link.name}</span>
@@ -88,13 +88,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
         </nav>
 
         {/* RIGHT: DESKTOP CTA BUTTON */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden md:flex items-center pr-0.5">
           <button
             onClick={onOpenContactModal}
-            className="group inline-flex items-center justify-center bg-[#F5F2EB] text-[#070709] px-5 py-2 rounded-full text-[11px] font-semibold tracking-[0.08em] uppercase hover:bg-[#C9A96E] transition-all duration-300 active:scale-95 cursor-pointer"
+            className="group inline-flex items-center justify-center bg-[#C5A56A] text-white px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-[#B59458] transition-all duration-300 shadow-[0_6px_18px_-4px_rgba(197,165,106,0.5)] active:scale-95 cursor-pointer"
           >
-            <span>Start a Project</span>
-            <ArrowRight size={12} className="ml-1.5 group-hover:translate-x-1 transition-transform duration-300" />
+            <span>Make a Wish</span>
+            <ArrowRight size={13} className="ml-2 group-hover:translate-x-0.5 transition-transform duration-300" />
           </button>
         </div>
 
@@ -102,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
         <div className="flex md:hidden items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#F5F2EB] hover:text-[#C9A96E] transition-colors"
+            className="p-2 text-[#181714] hover:text-[#C5A56A] transition-colors"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -118,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto md:hidden max-w-6xl mx-auto mt-2 rounded-3xl bg-[#0E0E12]/95 backdrop-blur-xl border border-[#2A2A34] px-6 py-7 shadow-2xl"
+            className="pointer-events-auto md:hidden max-w-[1160px] mx-auto mt-2 rounded-3xl bg-white/95 backdrop-blur-xl border border-[#E9E4D8] px-6 py-7 shadow-[0_24px_60px_-15px_rgba(28,25,19,0.16)]"
           >
             <div className="flex flex-col space-y-5">
               {navLinks.map((link, idx) => (
@@ -126,23 +126,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-serif-editorial text-2xl text-[#F5F2EB] hover:text-[#C9A96E] transition-colors flex items-center justify-between"
+                  className="font-serif-editorial text-2xl text-[#181714] hover:text-[#C5A56A] transition-colors flex items-center justify-between"
                 >
                   <span>{link.name}</span>
-                  <span className="text-xs font-mono tracking-widest text-[#C9A96E]/70">
+                  <span className="text-xs font-mono tracking-widest text-[#C5A56A]">
                     0{idx + 1}
                   </span>
                 </a>
               ))}
-              <div className="pt-4 border-t border-[#22222A]">
+              <div className="pt-4 border-t border-[#EFECE4]">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     if (onOpenContactModal) onOpenContactModal();
                   }}
-                  className="w-full inline-flex items-center justify-center bg-[#C9A96E] text-[#070709] py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em]"
+                  className="w-full inline-flex items-center justify-center bg-[#C5A56A] text-white py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em]"
                 >
-                  <span>Start a Project</span>
+                  <span>Make a Wish</span>
                   <ArrowRight size={13} className="ml-2" />
                 </button>
               </div>
