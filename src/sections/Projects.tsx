@@ -169,21 +169,21 @@ export const Projects: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-white max-w-2xl w-full p-8 sm:p-10 rounded-3xl border border-[#E6E8ED] shadow-[0_32px_80px_-16px_rgba(10,10,12,0.3)] relative"
+              className="bg-white max-w-2xl w-full p-6 sm:p-8 rounded-3xl border border-[#E6E8ED] shadow-[0_32px_80px_-16px_rgba(10,10,12,0.3)] relative max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-6 right-6 p-2 rounded-full text-[#7A7E89] hover:text-[#0A0A0C] hover:bg-[#F7F8FA] transition-colors"
+                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white border border-[#E6E8ED] text-[#525560] hover:text-[#0A0A0C] hover:bg-[#F7F8FA] transition-colors shadow-sm"
                 aria-label="Close project detail"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
-              <div className="aspect-[3/2] w-full overflow-hidden rounded-2xl bg-[#F7F8FA] mb-6 border border-[#E6E8ED]">
+              <div className="w-full overflow-hidden rounded-2xl bg-[#F7F8FA] p-3 sm:p-4 mt-8 mb-6 border border-[#E6E8ED]">
                 <img
                   src={selectedProject.imageUrl}
                   alt={selectedProject.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-auto block rounded-xl object-contain"
                 />
               </div>
               <div className="flex gap-3 mb-2">
