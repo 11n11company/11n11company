@@ -80,26 +80,6 @@ export const Projects: React.FC = () => {
       year: '2026',
       link: 'https://8it-cafe-website.vercel.app/',
     },
-    {
-      id: '05',
-      title: "Seri's Hub",
-      category: 'Food & Bakery',
-      tags: ['E-Commerce', 'Brand Flagship'],
-      description:
-        'Artisan desserts and classic cookies digital storefront designed to blend warmth, craft, and effortless online ordering.',
-      imageUrl: serisHubImg,
-      year: '2026',
-    },
-    {
-      id: '06',
-      title: '8itcafe',
-      category: 'Cafe & Hospitality',
-      tags: ['Brand Flagship', 'Franchise Platform'],
-      description:
-        'A bold coffee brand experience showcasing signature brews, menu discovery, craft stories, and franchise inquiries.',
-      imageUrl: eightItCafeImg,
-      year: '2026',
-    },
   ];
 
   const [featuredProject, ...secondaryProjects] = projectsData;
