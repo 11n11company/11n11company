@@ -9,6 +9,7 @@ export const Contact: React.FC = () => {
   const [formState, setFormState] = useState({
     name: '',
     email: '',
+    phone: '',
     subject: 'General Inquiry',
     message: '',
   });
@@ -32,6 +33,7 @@ export const Contact: React.FC = () => {
           replyto: formState.email,
           name: formState.name,
           email: formState.email,
+          phone: formState.phone,
           topic: formState.subject,
           message: formState.message,
         }),
@@ -48,6 +50,7 @@ export const Contact: React.FC = () => {
       setFormState({
         name: '',
         email: '',
+        phone: '',
         subject: 'General Inquiry',
         message: '',
       });
@@ -143,6 +146,20 @@ export const Contact: React.FC = () => {
                       className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3.5 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors"
                     />
                   </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase font-sans tracking-[0.12em] text-[#0A0A0C] font-bold mb-2">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="+91 98765 43210"
+                    value={formState.phone}
+                    onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
+                    className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3.5 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors"
+                  />
                 </div>
 
                 <div>

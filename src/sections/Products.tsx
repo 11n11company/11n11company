@@ -113,6 +113,7 @@ export const Products: React.FC<ProductsProps> = () => {
     businessName: '',
     email: '',
     phone: '',
+    budget: '',
   });
 
   const openDemoModal = (productName: string) => {
@@ -143,6 +144,7 @@ export const Products: React.FC<ProductsProps> = () => {
           business_name: demoForm.businessName,
           email: demoForm.email,
           phone: demoForm.phone,
+          budget: demoForm.budget,
         }),
       });
 
@@ -154,7 +156,7 @@ export const Products: React.FC<ProductsProps> = () => {
       }
 
       setDemoSubmitted(true);
-      setDemoForm({ name: '', businessName: '', email: '', phone: '' });
+      setDemoForm({ name: '', businessName: '', email: '', phone: '', budget: '' });
       setTimeout(() => {
         setDemoSubmitted(false);
         setDemoProduct(null);
@@ -728,6 +730,28 @@ export const Products: React.FC<ProductsProps> = () => {
                         onChange={(e) => setDemoForm({ ...demoForm, phone: e.target.value })}
                         className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors"
                       />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] uppercase font-sans tracking-[0.14em] text-[#0A0A0C] font-bold mb-1.5">
+                        Budget
+                      </label>
+                      <select
+                        required
+                        value={demoForm.budget}
+                        onChange={(e) => setDemoForm({ ...demoForm, budget: e.target.value })}
+                        className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] p-3 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors"
+                      >
+                        <option value="" disabled>
+                          Select your budget range
+                        </option>
+                        <option value="Under ₹15,000">Under ₹15,000</option>
+                        <option value="₹15,000 – ₹35,000">₹15,000 – ₹35,000</option>
+                        <option value="₹35,000 – ₹75,000">₹35,000 – ₹75,000</option>
+                        <option value="₹75,000 – ₹1,50,000">₹75,000 – ₹1,50,000</option>
+                        <option value="₹1,50,000+">₹1,50,000+</option>
+                        <option value="Not sure yet">Not sure yet</option>
+                      </select>
                     </div>
 
                     {demoError && (

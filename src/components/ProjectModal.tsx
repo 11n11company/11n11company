@@ -15,6 +15,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     wish: '',
   });
 
@@ -37,6 +38,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
           replyto: formData.email,
           name: formData.name,
           email: formData.email,
+          phone: formData.phone,
           focus_service: service,
           wish_details: formData.wish,
         }),
@@ -50,7 +52,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
       }
 
       setSubmitted(true);
-      setFormData({ name: '', email: '', wish: '' });
+      setFormData({ name: '', email: '', phone: '', wish: '' });
       setTimeout(() => {
         setSubmitted(false);
         onClose();
@@ -170,6 +172,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                         className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] uppercase font-sans tracking-[0.14em] text-[#0A0A0C] font-bold mb-1.5">
+                      Phone Number
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="+91 98765 43210"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors"
+                    />
                   </div>
 
                   <div>
