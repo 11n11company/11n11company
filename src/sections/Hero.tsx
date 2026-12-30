@@ -47,8 +47,8 @@ export const Hero: React.FC<HeroProps> = () => {
           className="max-w-2xl"
         >
           {/* Eyebrow */}
-          <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-white/85 block mb-4">
-            11N11 COMPANY
+          <span className="font-sans text-[11px] font-semibold tracking-[0.22em] text-white/85 block mb-4">
+            11n11 COMPANY
           </span>
 
           {/* Bold Display Headline */}

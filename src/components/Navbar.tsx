@@ -56,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
         {/* LEFT: MINIMALIST WORDMARK */}
         <a href="#home" className="select-none group">
           <span className="font-display text-xl sm:text-[22px] font-extrabold tracking-tight text-white group-hover:opacity-80 transition-opacity">
-            11N11
+            11n11
           </span>
         </a>
 

@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
           <div>
             <a href="#home" className="inline-block mb-6 select-none">
               <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                11N11
+                11n11
               </span>
             </a>
             <p className="font-display text-3xl sm:text-4xl lg:text-5xl text-white font-bold tracking-tight">

@@ -15,8 +15,8 @@ export const Intro: React.FC = () => {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0C] block mb-4">
-              ABOUT 11N11
+            <span className="font-sans text-[11px] font-semibold tracking-[0.18em] text-[#0A0A0C] block mb-4">
+              ABOUT 11n11
             </span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#0A0A0C] leading-[1.16] tracking-[-0.025em]">
               A technology company that builds, designs and ships digital solutions.
@@ -32,7 +32,7 @@ export const Intro: React.FC = () => {
             className="lg:col-span-5 lg:col-start-8 lg:pt-7 flex flex-col items-start"
           >
             <p className="font-sans text-sm sm:text-[15px] text-[#3F434D] leading-[1.7] mb-8">
-              11N11 is a product and technology company focused on building impactful digital experiences. From idea to execution, we create solutions that are reliable, scalable, and designed for real-world use.
+              11n11 is a product and technology company focused on building impactful digital experiences. From idea to execution, we create solutions that are reliable, scalable, and designed for real-world use.
             </p>
 
             <a
