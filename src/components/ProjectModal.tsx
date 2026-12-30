@@ -9,6 +9,7 @@ interface ProjectModalProps {
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) => {
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [service, setService] = useState('Web Experiences');
   const [formData, setFormData] = useState({
@@ -20,9 +21,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(null);
 
     try {
-      await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -32,6 +34,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
           name: formData.name,
           email: formData.email,
           _subject: `New Project Request from 11:11 Website: ${service} (${formData.name})`,
+          _replyto: formData.email,
           focus_service: service,
           wish_details: formData.wish,
           _template: 'table',
@@ -39,18 +42,26 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
         }),
       });
 
+      const data = await response.json().catch(() => null);
+      if (!response.ok || (data && (data.success === 'false' || data.success === false))) {
+        throw new Error(
+          data?.message || 'Unable to send request right now. Please email us directly.'
+        );
+      }
+
       setSubmitted(true);
+      setFormData({ name: '', email: '', wish: '' });
       setTimeout(() => {
         setSubmitted(false);
         onClose();
       }, 3000);
     } catch (error) {
       console.error('Submission error:', error);
-      setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        onClose();
-      }, 3000);
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'Could not send request. Please email 11n11company@gmail.com directly.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -174,6 +185,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                       className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors resize-none"
                     />
                   </div>
+
+                  {submitError && (
+                    <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700 leading-relaxed">
+                      {submitError}
+                    </div>
+                  )}
 
                   <button
                     type="submit"

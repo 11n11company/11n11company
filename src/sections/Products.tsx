@@ -106,6 +106,7 @@ export const Products: React.FC<ProductsProps> = () => {
   const [isFeaturesOpen, setIsFeaturesOpen] = useState(false);
   const [demoProduct, setDemoProduct] = useState<string | null>(null);
   const [demoSubmitted, setDemoSubmitted] = useState(false);
+  const [demoError, setDemoError] = useState<string | null>(null);
   const [isDemoSubmitting, setIsDemoSubmitting] = useState(false);
   const [demoForm, setDemoForm] = useState({
     name: '',
@@ -116,15 +117,17 @@ export const Products: React.FC<ProductsProps> = () => {
 
   const openDemoModal = (productName: string) => {
     setDemoSubmitted(false);
+    setDemoError(null);
     setDemoProduct(productName);
   };
 
   const handleDemoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsDemoSubmitting(true);
+    setDemoError(null);
 
     try {
-      await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -137,10 +140,18 @@ export const Products: React.FC<ProductsProps> = () => {
           email: demoForm.email,
           phone: demoForm.phone,
           _subject: `Demo Request: ${demoProduct} — ${demoForm.businessName} (${demoForm.name})`,
+          _replyto: demoForm.email,
           _template: 'table',
           _captcha: 'false',
         }),
       });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || (data && (data.success === 'false' || data.success === false))) {
+        throw new Error(
+          data?.message || 'Unable to send request right now. Please email us directly.'
+        );
+      }
 
       setDemoSubmitted(true);
       setDemoForm({ name: '', businessName: '', email: '', phone: '' });
@@ -150,11 +161,11 @@ export const Products: React.FC<ProductsProps> = () => {
       }, 3000);
     } catch (error) {
       console.error('Demo submission error:', error);
-      setDemoSubmitted(true);
-      setTimeout(() => {
-        setDemoSubmitted(false);
-        setDemoProduct(null);
-      }, 3000);
+      setDemoError(
+        error instanceof Error
+          ? error.message
+          : 'Could not send request. Please email 11n11company@gmail.com directly.'
+      );
     } finally {
       setIsDemoSubmitting(false);
     }
@@ -718,6 +729,12 @@ export const Products: React.FC<ProductsProps> = () => {
                         className="w-full bg-[#F7F8FA] border border-[#E6E8ED] rounded-xl text-[#0A0A0C] placeholder:text-[#9CA0AC] p-3 text-sm focus:border-[#0A0A0C] focus:bg-white outline-none transition-colors"
                       />
                     </div>
+
+                    {demoError && (
+                      <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700 leading-relaxed">
+                        {demoError}
+                      </div>
+                    )}
 
                     <div className="pt-2">
                       <button
