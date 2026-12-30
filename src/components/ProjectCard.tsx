@@ -98,14 +98,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       onClick={() => onOpenDetail?.(project)}
       className="group flex flex-col bg-white border border-[#E6E8ED] hover:border-[#0A0A0C] rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 shadow-[0_12px_32px_-16px_rgba(10,10,12,0.08)] hover:shadow-[0_22px_48px_-16px_rgba(10,10,12,0.14)]"
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F8FA] border-b border-[#F0F1F5]">
-        <img
-          src={project.imageUrl}
-          alt={project.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-          loading="lazy"
-        />
-        <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-[#E6E8ED] text-[10px] font-bold tracking-widest text-[#0A0A0C] shadow-sm">
+      <div className="relative w-full bg-[#F7F8FA] p-5 sm:p-6 border-b border-[#F0F1F5] flex items-center justify-center">
+        <div className="relative w-full overflow-hidden rounded-xl shadow-[0_12px_32px_-12px_rgba(10,10,12,0.16)]">
+          <img
+            src={project.imageUrl}
+            alt={project.title}
+            className="w-full h-auto block object-contain group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+            loading="lazy"
+          />
+        </div>
+        <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-[#E6E8ED] text-[10px] font-bold tracking-widest text-[#0A0A0C] shadow-sm">
           {project.id} — {project.year}
         </div>
       </div>

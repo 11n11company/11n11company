@@ -4,8 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ProjectCard, ProjectItem } from '../components/ProjectCard';
 
 import oxentraImg from '../assets/projects/oxentra-pharma.jpg';
-import pattyImg from '../assets/projects/patty-project.png';
-import fastrackImg from '../assets/projects/fastrack-eduhub.png';
+import pattyImg from '../assets/projects/patty-project.jpg';
+import fastrackImg from '../assets/projects/fastrack-eduhub.jpg';
 import slideSocietyImg from '../assets/projects/slide-society.jpg';
 import serisHubImg from '../assets/projects/seris-hub.jpg';
 import eightItCafeImg from '../assets/projects/8itcafe.jpg';
