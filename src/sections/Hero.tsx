@@ -2,7 +2,6 @@ import React from 'react';
 import {
   ArrowRight,
   Play,
-  Star,
   Code2,
   Smartphone,
   Layers,
@@ -12,7 +11,7 @@ import {
   Users,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import heroGlobe from '../assets/hero-globe.jpg';
+import { RotatingGlobe } from '../components/RotatingGlobe';
 
 interface HeroProps {
   onOpenContactModal?: () => void;
@@ -97,14 +96,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContactModal }) => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex flex-col items-start z-10"
           >
-            {/* Eyebrow Pill with Red Star */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] mb-8">
-              <Star size={14} className="text-[#ED0E1F] fill-[#ED0E1F] shrink-0" />
-              <span className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0C]">
-                11 N 11 COMPANY
-              </span>
-            </div>
-
             {/* Bold Geometric Headline */}
             <h1 className="font-display text-[48px] sm:text-[62px] lg:text-[72px] xl:text-[76px] font-extrabold text-[#0A0A0C] leading-[1.04] tracking-[-0.03em] mb-6">
               Make a Wish.
@@ -156,13 +147,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContactModal }) => {
               className="pointer-events-none absolute w-[460px] h-[460px] sm:w-[560px] sm:h-[560px] rounded-full border border-[#F5F6F9] hidden sm:block"
             />
 
-            {/* Globe Render */}
-            <div className="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[460px] mx-auto">
-              <img
-                src={heroGlobe}
-                alt="11 n 11 Global Digital Network"
-                className="w-full h-auto object-contain mix-blend-multiply select-none pointer-events-none"
-              />
+            {/* Rotating 3D Globe */}
+            <div className="relative w-full max-w-[380px] sm:max-w-[460px] lg:max-w-[480px] mx-auto">
+              <RotatingGlobe />
 
               {/* 6 Floating Capability Pill Badges */}
               {floatingBadges.map((badge) => (
