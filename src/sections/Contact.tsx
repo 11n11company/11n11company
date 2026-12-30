@@ -19,29 +19,26 @@ export const Contact: React.FC = () => {
     setSubmitError(null);
 
     try {
-      const payload = new FormData();
-      payload.append('name', formState.name);
-      payload.append('email', formState.email);
-      payload.append(
-        '_subject',
-        `New Inquiry from 11:11 Website: ${formState.subject} (${formState.name})`
-      );
-      payload.append('_replyto', formState.email);
-      payload.append('topic', formState.subject);
-      payload.append('message', formState.message);
-      payload.append('_template', 'table');
-      payload.append('_captcha', 'false');
-
-      const response = await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
+          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: payload,
+        body: JSON.stringify({
+          access_key: '89f888d7-5447-42e8-8f4d-1ab85e0446d8',
+          subject: `New Inquiry from 11n11 Website: ${formState.subject} (${formState.name})`,
+          from_name: '11n11 Company Website',
+          replyto: formState.email,
+          name: formState.name,
+          email: formState.email,
+          topic: formState.subject,
+          message: formState.message,
+        }),
       });
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && (data.success === 'false' || data.success === false))) {
+      if (!response.ok || !data?.success) {
         throw new Error(
           data?.message || 'Unable to send message right now. Please email us directly.'
         );

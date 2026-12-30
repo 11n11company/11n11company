@@ -24,29 +24,26 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
     setSubmitError(null);
 
     try {
-      const payload = new FormData();
-      payload.append('name', formData.name);
-      payload.append('email', formData.email);
-      payload.append(
-        '_subject',
-        `New Project Request from 11:11 Website: ${service} (${formData.name})`
-      );
-      payload.append('_replyto', formData.email);
-      payload.append('focus_service', service);
-      payload.append('wish_details', formData.wish);
-      payload.append('_template', 'table');
-      payload.append('_captcha', 'false');
-
-      const response = await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
+          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: payload,
+        body: JSON.stringify({
+          access_key: '89f888d7-5447-42e8-8f4d-1ab85e0446d8',
+          subject: `New Project Request from 11n11 Website: ${service} (${formData.name})`,
+          from_name: '11n11 Company Website',
+          replyto: formData.email,
+          name: formData.name,
+          email: formData.email,
+          focus_service: service,
+          wish_details: formData.wish,
+        }),
       });
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && (data.success === 'false' || data.success === false))) {
+      if (!response.ok || !data?.success) {
         throw new Error(
           data?.message || 'Unable to send request right now. Please email us directly.'
         );

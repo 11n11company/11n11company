@@ -127,30 +127,27 @@ export const Products: React.FC<ProductsProps> = () => {
     setDemoError(null);
 
     try {
-      const payload = new FormData();
-      payload.append('product', demoProduct || '');
-      payload.append('name', demoForm.name);
-      payload.append('business_name', demoForm.businessName);
-      payload.append('email', demoForm.email);
-      payload.append('phone', demoForm.phone);
-      payload.append(
-        '_subject',
-        `Demo Request: ${demoProduct} — ${demoForm.businessName} (${demoForm.name})`
-      );
-      payload.append('_replyto', demoForm.email);
-      payload.append('_template', 'table');
-      payload.append('_captcha', 'false');
-
-      const response = await fetch('https://formsubmit.co/ajax/11n11company@gmail.com', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
+          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: payload,
+        body: JSON.stringify({
+          access_key: '89f888d7-5447-42e8-8f4d-1ab85e0446d8',
+          subject: `Demo Request: ${demoProduct} — ${demoForm.businessName} (${demoForm.name})`,
+          from_name: '11n11 Company Website',
+          replyto: demoForm.email,
+          product: demoProduct || '',
+          name: demoForm.name,
+          business_name: demoForm.businessName,
+          email: demoForm.email,
+          phone: demoForm.phone,
+        }),
       });
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && (data.success === 'false' || data.success === false))) {
+      if (!response.ok || !data?.success) {
         throw new Error(
           data?.message || 'Unable to send request right now. Please email us directly.'
         );
