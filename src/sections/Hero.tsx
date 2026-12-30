@@ -9,10 +9,10 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = () => {
   const stats = [
-    { value: '20+', label: 'Projects Delivered' },
+    { value: '15+', label: 'Projects Delivered' },
     { value: '10+', label: 'Happy Clients' },
-    { value: '5+', label: 'Products & Platforms' },
-    { value: '3+', label: 'Years of Experience' },
+    { value: '8+', label: 'Products & Platforms' },
+    { value: '2+', label: 'Years of Experience' },
   ];
 
   return (
