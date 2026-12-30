@@ -52,7 +52,7 @@ export const Hero: React.FC<HeroProps> = () => {
           </span>
 
           {/* Bold Display Headline */}
-          <h1 className="font-display text-[44px] sm:text-[60px] lg:text-[68px] font-semibold text-white leading-[1.06] tracking-[-0.03em] mb-5">
+          <h1 className="font-display text-[36px] sm:text-[58px] lg:text-[68px] font-semibold text-white leading-[1.08] tracking-[-0.03em] mb-5">
             Digital Products
             <br />
             for a Modern World.
@@ -64,10 +64,10 @@ export const Hero: React.FC<HeroProps> = () => {
           </p>
 
           {/* Dual Pill CTAs */}
-          <div className="flex flex-wrap items-center gap-3.5">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
             <a
               href="#projects"
-              className="group inline-flex items-center justify-center bg-white text-[#08080A] px-6 py-2.5 rounded-full text-xs font-semibold hover:bg-zinc-200 transition-all duration-300 active:scale-95"
+              className="group inline-flex items-center justify-center bg-white text-[#08080A] px-6 py-3 sm:py-2.5 rounded-full text-xs font-semibold hover:bg-zinc-200 transition-all duration-300 active:scale-95"
             >
               <span>Explore Our Work</span>
               <ArrowUpRight size={13} className="ml-1.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
@@ -75,7 +75,7 @@ export const Hero: React.FC<HeroProps> = () => {
 
             <a
               href="#services"
-              className="inline-flex items-center justify-center bg-transparent text-white border border-white/30 px-6 py-2.5 rounded-full text-xs font-semibold hover:bg-white/10 hover:border-white/60 transition-all duration-300"
+              className="inline-flex items-center justify-center bg-transparent text-white border border-white/30 px-6 py-3 sm:py-2.5 rounded-full text-xs font-semibold hover:bg-white/10 hover:border-white/60 transition-all duration-300"
             >
               Our Services
             </a>

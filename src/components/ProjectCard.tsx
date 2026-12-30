@@ -62,7 +62,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </p>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#F0F1F5] flex items-center justify-between gap-4">
+          <div className="mt-8 pt-6 border-t border-[#F0F1F5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <span className="font-sans text-xs font-medium text-[#7A7E89]">
               {project.category}
             </span>
@@ -73,7 +73,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="group/btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A0A0C] text-white text-xs font-semibold hover:bg-[#27272A] transition-all duration-300 shrink-0 shadow-[0_10px_24px_-8px_rgba(10,10,12,0.45)]"
+                className="group/btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#0A0A0C] text-white text-xs font-semibold hover:bg-[#27272A] transition-all duration-300 shrink-0 shadow-[0_10px_24px_-8px_rgba(10,10,12,0.45)]"
               >
                 <span>Visit Live</span>
                 <ArrowUpRight size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
@@ -106,7 +106,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </div>
       </div>
 
-      <div className="p-7 flex items-start justify-between gap-4 flex-1">
+      <div className="p-5 sm:p-7 flex flex-col sm:flex-row sm:items-start justify-between gap-4 flex-1">
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2 mb-2.5">
             {project.tags.map((tag) => (

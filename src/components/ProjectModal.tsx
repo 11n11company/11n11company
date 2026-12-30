@@ -112,7 +112,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
                     <label className="block text-[11px] uppercase font-sans tracking-[0.14em] text-[#0A0A0C] font-bold mb-2">
                       Select Focus
                     </label>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {['Web Experiences', 'Mobile Applications', 'SaaS Products', 'AI & Automation'].map(
                         (item) => (
                           <button

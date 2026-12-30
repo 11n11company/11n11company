@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
 
           <a
             href="mailto:11n11company@gmail.com"
-            className="group inline-flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.14em] text-white hover:text-white/70 transition-colors pb-1 border-b border-white/50 self-start lg:self-end"
+            className="group inline-flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.14em] text-white hover:text-white/70 transition-colors pb-1 border-b border-white/50 self-start lg:self-end break-all sm:break-normal"
           >
             <span>11n11company@gmail.com</span>
             <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

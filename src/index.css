@@ -9,12 +9,14 @@
     -moz-osx-font-smoothing: grayscale;
     background-color: #FFFFFF;
     color: #0A0A0C;
+    overflow-x: hidden;
   }
 
   body {
     background-color: #FFFFFF;
     color: #0A0A0C;
     font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
   }
 
   ::selection {

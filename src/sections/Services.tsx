@@ -62,7 +62,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
             <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C] block mb-3">
               Capabilities
             </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight">
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight">
               What We Build
             </h2>
           </div>

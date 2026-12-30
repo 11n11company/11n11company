@@ -99,7 +99,7 @@ export const Projects: React.FC = () => {
             <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C] block mb-3">
               Selected Work
             </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight leading-tight">
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight leading-tight">
               Real businesses.{' '}
               <span className="text-[#0A0A0C]">Real products.</span>
             </h2>

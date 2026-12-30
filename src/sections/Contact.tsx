@@ -65,7 +65,7 @@ export const Contact: React.FC = () => {
           <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C] block mb-3">
             Contact Us
           </span>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight leading-tight">
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-tight leading-tight">
             Get in touch.{' '}
             <span className="text-[#0A0A0C]">We'd love to hear from you.</span>
           </h2>
@@ -186,7 +186,7 @@ export const Contact: React.FC = () => {
                 </span>
                 <a
                   href="mailto:11n11company@gmail.com"
-                  className="font-display text-xl text-[#0A0A0C] font-bold hover:text-[#0A0A0C] transition-colors"
+                  className="font-display text-lg sm:text-xl text-[#0A0A0C] font-bold hover:text-[#0A0A0C] transition-colors break-all sm:break-normal"
                 >
                   11n11company@gmail.com
                 </a>

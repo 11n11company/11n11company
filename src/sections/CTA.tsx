@@ -15,7 +15,7 @@ export const CTA: React.FC<CTAProps> = ({ onOpenContactModal }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-3xl bg-[#0A0A0C] px-8 py-16 sm:px-16 sm:py-24 text-center shadow-[0_30px_70px_-20px_rgba(10,10,12,0.3)]"
+          className="relative overflow-hidden rounded-3xl bg-[#0A0A0C] px-6 py-14 sm:px-16 sm:py-24 text-center shadow-[0_30px_70px_-20px_rgba(10,10,12,0.3)]"
         >
           {/* Subtle light ambient glow */}
           <div
@@ -28,7 +28,7 @@ export const CTA: React.FC<CTAProps> = ({ onOpenContactModal }) => {
               Let's Make It Happen
             </span>
 
-            <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.06] mb-6">
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08] mb-6">
               Have an idea?
               <br />
               <span className="text-white/65">Let's build it.</span>
