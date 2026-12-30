@@ -30,11 +30,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         className="group grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#E6E8ED] hover:border-[#0A0A0C] rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 shadow-[0_14px_38px_-16px_rgba(10,10,12,0.09)] hover:shadow-[0_24px_54px_-16px_rgba(10,10,12,0.14)]"
       >
         <div className="lg:col-span-7 relative bg-[#F7F8FA] p-6 sm:p-8 flex items-center justify-center">
-          <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl shadow-[0_12px_32px_-12px_rgba(10,10,12,0.18)]">
+          <div className="relative w-full overflow-hidden rounded-xl shadow-[0_12px_32px_-12px_rgba(10,10,12,0.18)]">
             <img
               src={project.imageUrl}
               alt={project.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              className="w-full h-auto block object-contain group-hover:scale-[1.03] transition-transform duration-700 ease-out"
               loading="lazy"
             />
           </div>
