@@ -3,7 +3,7 @@ import { ArrowRight, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ProjectCard, ProjectItem } from '../components/ProjectCard';
 
-import oxentraImg from '../assets/projects/oxentra-pharma.png';
+import oxentraImg from '../assets/projects/oxentra-pharma.jpg';
 import pattyImg from '../assets/projects/patty-project.png';
 import fastrackImg from '../assets/projects/fastrack-eduhub.png';
 import slideSocietyImg from '../assets/projects/slide-society.jpg';
